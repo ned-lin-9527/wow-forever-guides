@@ -10,6 +10,8 @@ fs.mkdirSync(outputDir, { recursive: true });
 marked.setOptions({ gfm: true });
 
 const selected = process.argv.slice(2);
+let overviewDocument;
+let professionDocument;
 for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') && item !== 'README.md' && (selected.length === 0 || selected.includes(item)))) {
   const input = fs.readFileSync(path.join(root, name), 'utf8');
   const title = input.match(/^#\s+(.+)$/m)?.[1] || name.replace(/\.md$/, '');
@@ -33,9 +35,54 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
   const contents = sections.length ? `<details class="contents" open><summary>本頁目錄</summary><nav aria-label="本頁目錄">${sections.map(({ id, heading }) => `<a href="#${id}">${heading}</a>`).join('')}</nav></details>` : '';
   const classLinks = ['戰士', '聖騎士', '獵人', '盜賊', '牧師', '薩滿', '法師', '術士', '德魯伊'];
   const classNav = classLinks.map((role) => `<a href="${role}升級攻略.html">${role}</a>`).join('');
-  const document = `<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle}</title><link rel="stylesheet" href="style.css"></head><body><a class="skip-link" href="#article">跳到攻略內容</a><header class="site-header"><div class="bar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span>魔獸永恆<small>攻略手札</small></span></a><nav class="primary-nav" aria-label="主要導覽"><a href="index.html">職業總覽</a><a href="Forever專業技能1-300升級攻略.html">專業技能</a><a href="攻略核對紀錄.html">核對紀錄</a></nav></div><nav class="class-nav" aria-label="職業攻略"><div><span>職業攻略</span>${classNav}<a href="牧師戒律副本治療升級攻略.html">戒律治療</a></div></nav></header><div class="layout"><aside class="sidebar">${contents}</aside><main id="article" tabindex="-1"><article>${body}</article><footer><a href="index.html">回到職業總覽</a><p>內容與來源日期請參考各篇攻略。</p></footer></main></div></body></html>\n`;
+  const document = `<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle}</title><link rel="stylesheet" href="style.css"></head><body><a class="skip-link" href="#article">跳到攻略內容</a><header class="site-header"><div class="bar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span>魔獸永恆<small>攻略手札</small></span></a><nav class="primary-nav" aria-label="主要導覽"><a href="index.html#classes">職業攻略</a><a href="professions.html">專業技能</a><a href="index.html#resources">查證資料</a></nav></div></header><div class="layout"><aside class="sidebar">${contents}</aside><main id="article" tabindex="-1"><nav class="breadcrumbs" aria-label="所在位置"><a href="index.html">首頁</a><span aria-hidden="true">/</span><span>攻略內容</span></nav><article>${body}</article><footer><a href="index.html">回到攻略首頁</a><p>內容與來源日期請參考各篇攻略。</p></footer></main></div></body></html>\n`;
   fs.writeFileSync(path.join(outputDir, name.replace(/\.md$/, '.html')), document);
   if (name === '全職業1-60升級攻略彙整.md') {
-    fs.writeFileSync(path.join(outputDir, 'index.html'), document);
+    overviewDocument = document;
   }
+  if (name === 'Forever專業技能1-300升級攻略.md') {
+    professionDocument = document;
+    const sectionsHtml = [...body.matchAll(/<h2 id="(section-\d+)">([^<]+)<\/h2>/g)];
+    const intro = body.slice(body.indexOf('</h1>') + 5, sectionsHtml[0].index);
+    const professions = ['裁縫', '鍛造', '附魔', '工程學', '鍊金術', '烹飪', '製皮'];
+    for (const profession of professions) {
+      const index = sectionsHtml.findIndex((entry) => entry[2] === profession);
+      if (index < 0 || !sectionsHtml[index + 1]) throw new Error(`找不到專業技能章節：${profession}`);
+      let content = body.slice(sectionsHtml[index].index, sectionsHtml[index + 1].index);
+      let count = 0;
+      const subheadings = [];
+      content = content.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, heading) => {
+        const id = `topic-${++count}`;
+        subheadings.push({ id, heading: heading.replace(/<[^>]*>/g, '') });
+        return `<h3 id="${id}">${heading}</h3>`;
+      });
+      const subnav = subheadings.length ? `<details class="contents" open><summary>本篇目錄</summary><nav aria-label="本篇目錄">${subheadings.map(({ id, heading }) => `<a href="#${id}">${heading}</a>`).join('')}</nav></details>` : '';
+      const article = `<h1>${profession} 1～300 升級攻略</h1>${intro}<p class="notice-link">閱讀前請確認 <a href="Forever專業技能1-300升級攻略.html#section-1">官方熱修補充</a>與<a href="Forever專業技能1-300升級攻略.html#section-9">共通檢查</a>。</p>${content}`;
+      const page = document.replace(`<aside class="sidebar">${contents}</aside>`, `<aside class="sidebar">${subnav}</aside>`).replace(`<article>${body}</article>`, `<article>${article}</article>`).replace(`<title>${safeTitle}</title>`, `<title>${profession} 1～300 升級攻略｜魔獸永恆</title>`).replace('<span>攻略內容</span></nav>', `<a href="professions.html">專業技能</a><span aria-hidden="true">/</span><span>${profession}</span></nav>`);
+      fs.writeFileSync(path.join(outputDir, `profession-${profession}.html`), page);
+    }
+  }
+}
+
+const roleCards = [
+  ['戰士', '武器 32／19／0', '雙手武器、近戰任務'], ['聖騎士', '懲戒 12／8／31', '穩健單練、祝福與聖印'],
+  ['獵人', '野獸控制 31／20／0', '遠程作戰與寵物管理'], ['盜賊', '戰鬥 16／35／0', '近戰、潛行與控制'],
+  ['牧師', '暗影升級', '野外傷害與法力管理'], ['薩滿', '增強 4／36／11', '近戰、圖騰與治療'],
+  ['法師', '冰霜 12／0／39', '遠程控制與風箏'], ['術士', '痛苦 40／11／0', '持續傷害、汲取與惡魔'],
+  ['德魯伊', '野性 9／31／11', '變形近戰與角色切換'],
+];
+const professions = ['裁縫', '鍛造', '附魔', '工程學', '鍊金術', '烹飪', '製皮'];
+const cards = (items) => items.map(([title, subtitle, description, href]) => `<a class="directory-card" href="${href}"><span>${subtitle}</span><h3>${title}</h3><p>${description}</p><b>閱讀攻略</b></a>`).join('');
+const professionCards = cards(professions.map((name) => [name, '專業技能 1～300', '查看訓練師、升級路線與待核對事項。', `profession-${name}.html`]));
+const roleGrid = cards([...roleCards.map(([name, route, description]) => [name, route, description, `${name}升級攻略.html`]), ['戒律牧師', '副本治療', '逐級天賦、治療手法與裝備建議。', '牧師戒律副本治療升級攻略.html']]);
+function directoryPage(template, title, content) {
+  return template.replace(/<title>[^<]*<\/title>/, `<title>${title}｜魔獸永恆攻略</title>`).replace(/<div class="layout">[\s\S]*<\/div><\/body>/, `<main class="directory" id="article">${content}</main><footer class="directory-footer">非官方玩家整理。請依攻略內的日期、來源與遊戲現況判斷。</footer></body>`);
+}
+if (overviewDocument) {
+  const home = `<section class="directory-hero"><div><p class="overline">非官方玩家攻略</p><h1>選擇你的路線，<br>開始下一段冒險。</h1><p>依職業、玩法與專業技能找到適合的升級攻略。每篇都保留來源、適用條件與待確認事項。</p><div class="hero-actions"><a class="button-primary" href="#classes">瀏覽職業攻略</a><a class="button-secondary" href="professions.html">查看專業技能</a></div></div><aside class="hero-note"><strong>閱讀攻略之前</strong><p>天賦路線是各作者的建議，請留意遊戲版本、角色條件與來源日期。</p><a href="全職業1-60升級攻略彙整.html">比較九職業路線</a></aside></section><section class="directory-section" id="classes"><div class="section-heading"><div><p class="overline">1～60 級</p><h2>職業攻略</h2><p>選擇職業，查看完整天賦順序、玩法與升級建議。</p></div><a href="全職業1-60升級攻略彙整.html">查看九職業比較</a></div><div class="directory-grid">${roleGrid}</div></section><section class="directory-section" id="professions"><div class="section-heading"><div><p class="overline">1～300 級</p><h2>專業技能</h2><p>依專業查閱路線與材料，先確認遊戲內配方。</p></div><a href="professions.html">瀏覽全部專業</a></div><div class="profession-links">${professions.map(name => `<a href="profession-${name}.html">${name}</a>`).join('')}</div></section><section class="directory-section" id="resources"><div class="section-heading"><div><p class="overline">來源與查證</p><h2>資料如何整理</h2><p>攻略依據與尚未確認的項目，請參考核對紀錄。</p></div></div><div class="directory-grid">${cards([['攻略核對紀錄', '查證資料', '查閱來源、核對範圍與尚未確認的事項。', '攻略核對紀錄.html'], ['雙來源核對報告', '歷史紀錄', '查看職業攻略的來源比較與差異。', '全職業攻略雙來源核對報告-20261125.html']])}</div></section>`;
+  fs.writeFileSync(path.join(outputDir, 'index.html'), directoryPage(overviewDocument, '攻略首頁', home));
+}
+if (professionDocument) {
+  const home = `<section class="subpage-intro"><nav class="breadcrumbs" aria-label="所在位置"><a href="index.html">首頁</a><span aria-hidden="true">/</span><span>專業技能</span></nav><p class="overline">專業技能 1～300</p><h1>選擇你的專業</h1><p>選擇一個專業，查看訓練師、升級路線與材料。製作次數及配方需以遊戲內現況確認。</p><a href="Forever專業技能1-300升級攻略.html">查看完整攻略、官方熱修與共通檢查</a></section><section class="directory-section"><div class="directory-grid">${professionCards}</div></section>`;
+  fs.writeFileSync(path.join(outputDir, 'professions.html'), directoryPage(professionDocument, '專業技能', home));
 }

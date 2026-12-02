@@ -16,7 +16,7 @@ npm ci --offline --ignore-scripts --no-audit --no-fund
 npm run build
 ```
 
-開啟 `html/index.html` 即可瀏覽。修改攻略 Markdown 後，請重新建置並檢查對應 HTML。建置不會刪除已移除來源的舊 HTML，需自行核對。
+開啟 `html/index.html` 即可瀏覽。首頁提供職業索引與專業分類；各專業分頁由同一份「專業技能攻略」自動產生，請修改 Markdown 原稿後重新建置，勿直接修改產生的分頁。原攻略完整頁面與既有網址仍保留。建置不會刪除已移除來源的舊 HTML，需自行核對。
 
 ## 網站發佈
 
