@@ -37,6 +37,35 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
   const classNav = classLinks.map((role) => `<a href="${role}升級攻略.html">${role}</a>`).join('');
   const document = `<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle}</title><link rel="stylesheet" href="style.css"></head><body><a class="skip-link" href="#article">跳到攻略內容</a><header class="site-header"><div class="bar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span>魔獸永恆<small>攻略手札</small></span></a><nav class="primary-nav" aria-label="主要導覽"><a href="index.html#classes">職業攻略</a><a href="professions.html">專業技能</a><a href="index.html#resources">查證資料</a></nav></div></header><div class="layout"><aside class="sidebar">${contents}</aside><main id="article" tabindex="-1"><nav class="breadcrumbs" aria-label="所在位置"><a href="index.html">首頁</a><span aria-hidden="true">/</span><span>攻略內容</span></nav><article>${body}</article><footer><a href="index.html">回到攻略首頁</a><p>內容與來源日期請參考各篇攻略。</p></footer></main></div></body></html>\n`;
   fs.writeFileSync(path.join(outputDir, name.replace(/\.md$/, '.html')), document);
+  if (name === 'Hotfix-官方熱修.md') {
+    const dates = [
+      ['2026-12-01', 17], ['2026-11-25', 16], ['2026-11-23', 15],
+      ['2026-11-20', 14], ['2026-11-19', 13], ['2026-11-17', 12],
+      ['2026-11-16', 11], ['2026-11-13', 10], ['2026-11-12', 9],
+      ['2026-11-11', 8], ['2026-11-10', 6], ['2026-11-09', 5],
+      ['2026-11-06', 4], ['2026-11-05', 1],
+    ];
+    const entries = [...body.matchAll(/<h2 id="(section-\d+)">(\d{4}-\d{2}-\d{2})<\/h2>/g)];
+    const official = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040';
+    for (let i = 0; i < dates.length; i++) {
+      const [date, post] = dates[i];
+      const entryIndex = entries.findIndex((entry) => entry[2] === date);
+      let summary = entryIndex < 0 ? '<p>此日期尚未整理中文重點，請直接查看官方完整公告。</p>' : body.slice(entries[entryIndex].index, entries[entryIndex + 1]?.index ?? body.length);
+      summary = summary.replace(/<h2 id="section-\d+">\d{4}-\d{2}-\d{2}<\/h2>/, '<h2 id="summary">中文重點</h2>');
+      const neighbors = [i > 0 ? `<a href="hotfix-${dates[i - 1][0]}.html">較新：${dates[i - 1][0]}</a>` : '', i + 1 < dates.length ? `<a href="hotfix-${dates[i + 1][0]}.html">較早：${dates[i + 1][0]}</a>` : ''].filter(Boolean).join('');
+      const dateNote = date === '2026-11-12' ? '<p>此日期依官方論壇發文日期標示；該帖說明調整當日延後上線。</p>' : '';
+      const article = `<h1>${date} 官方 Hotfix</h1><p>官方公告日期：${date}；實際生效時間請依所在地區與官方說明確認。</p>${dateNote}<p class="notice-link"><a href="${official}/${post}">閱讀此日期的官方完整更新（英文）</a>。以下為網站已整理的部分中文重點。</p>${summary}<nav class="hotfix-pagination" aria-label="其他日期">${neighbors}</nav>`;
+      const page = document.replace(`<aside class="sidebar">${contents}</aside>`, '<aside class="sidebar"><a href="Hotfix-官方熱修.html">查看所有日期</a></aside>').replace(`<article>${body}</article>`, `<article>${article}</article>`).replace(`<title>${safeTitle}</title>`, `<title>${date} Hotfix｜魔獸永恆攻略</title>`).replace('<span>攻略內容</span></nav>', `<a href="Hotfix-官方熱修.html">Hotfix 日期索引</a><span aria-hidden="true">/</span><span>${date}</span></nav>`);
+      fs.writeFileSync(path.join(outputDir, `hotfix-${date}.html`), page);
+    }
+    const list = dates.map(([date], i) => {
+      const existing = entries.find((entry) => entry[2] === date);
+      return `<li${existing ? ` id="${existing[1]}"` : ''}><a href="hotfix-${date}.html"><time datetime="${date}">${date}</time><span>${i === 0 ? '最新公告' : '查看當日公告'}</span></a></li>`;
+    }).join('');
+    const index = `<h1>官方 Hotfix 日期索引</h1><p>依公告日期由新到舊排列。選擇日期後可查看本站已整理的重點，並連至該日官方完整公告。</p><blockquote><p>查核日期：2026-12-02（台灣時間）。實際生效時間可能依地區與例行維護而不同。11 月 12 日依官方論壇發文日期標示。</p></blockquote><ol class="hotfix-list">${list}</ol><p><a href="${official}">查看暴雪官方累積公告</a></p>`;
+    const indexPage = document.replace(`<aside class="sidebar">${contents}</aside>`, '<aside class="sidebar"></aside>').replace(`<article>${body}</article>`, `<article>${index}</article>`).replace(`<title>${safeTitle}</title>`, '<title>官方 Hotfix 日期索引｜魔獸永恆攻略</title>');
+    fs.writeFileSync(path.join(outputDir, 'Hotfix-官方熱修.html'), indexPage);
+  }
   if (name === '全職業1-60升級攻略彙整.md') {
     overviewDocument = document;
   }

@@ -132,3 +132,9 @@ h3[id] { scroll-margin-top: 1.5rem; }
   .section-heading > a { display: inline-block; margin-top: .8rem; }
 }
 @media print { .directory-hero, .directory-footer { display: block; } }
+.hotfix-list { list-style: none; padding: 0; margin: 2rem 0; border-top: 1px solid var(--line); }
+.hotfix-list li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.hotfix-list a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .95rem .4rem; text-decoration: none; }
+.hotfix-list time { color: var(--text); font-size: 1.1rem; font-weight: 700; }
+.hotfix-list span { color: var(--link); font-size: .88rem; }
+.hotfix-pagination { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
