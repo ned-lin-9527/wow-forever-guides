@@ -24,20 +24,16 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
     .replace(/href="([^"]+)\.md(#[^"]*)?"/g, 'href="$1.html$2"')
     .replace(/<table>/g, '<div class="table-wrap"><table>')
     .replace(/<\/table>/g, '</table></div>');
-  const isProfessionGuide = name === 'Forever專業技能1-300升級攻略.md';
-  let navigation = '';
-  if (isProfessionGuide) {
-    const sections = [];
-    body = body.replace(/<h2>([^<]+)<\/h2>/g, (_, heading) => {
-      const id = `section-${sections.length + 1}`;
-      sections.push({ id, heading });
-      return `<h2 id="${id}">${heading}</h2>`;
-    });
-    navigation = `<nav class="guide-nav" aria-label="攻略目錄"><strong>快速導覽</strong><div>${sections.map(({ id, heading }) => `<a href="#${id}">${heading}</a>`).join('')}</div></nav>`;
-    body = body.replace(/<\/blockquote>/, `</blockquote>${navigation}`);
-  }
-  const subtitle = isProfessionGuide ? '專業技能 1–300' : '1–60 職業攻略與核對紀錄';
-  const document = `<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle}</title><link rel="stylesheet" href="style.css"></head><body><header><div class="bar"><a class="brand" href="全職業1-60升級攻略彙整.html">魔獸永恆｜升級攻略</a><span>${subtitle}</span></div></header><main>${body}\n<footer>本頁由對應 Markdown 攻略轉換，內容與來源日期請參考內文。</footer></main></body></html>\n`;
+  const sections = [];
+  body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, heading) => {
+    const id = `section-${sections.length + 1}`;
+    sections.push({ id, heading: heading.replace(/<[^>]*>/g, '') });
+    return `<h2 id="${id}">${heading}</h2>`;
+  });
+  const contents = sections.length ? `<details class="contents" open><summary>本頁目錄</summary><nav aria-label="本頁目錄">${sections.map(({ id, heading }) => `<a href="#${id}">${heading}</a>`).join('')}</nav></details>` : '';
+  const classLinks = ['戰士', '聖騎士', '獵人', '盜賊', '牧師', '薩滿', '法師', '術士', '德魯伊'];
+  const classNav = classLinks.map((role) => `<a href="${role}升級攻略.html">${role}</a>`).join('');
+  const document = `<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle}</title><link rel="stylesheet" href="style.css"></head><body><a class="skip-link" href="#article">跳到攻略內容</a><header class="site-header"><div class="bar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span>魔獸永恆<small>攻略手札</small></span></a><nav class="primary-nav" aria-label="主要導覽"><a href="index.html">職業總覽</a><a href="Forever專業技能1-300升級攻略.html">專業技能</a><a href="攻略核對紀錄.html">核對紀錄</a></nav></div><nav class="class-nav" aria-label="職業攻略"><div><span>職業攻略</span>${classNav}<a href="牧師戒律副本治療升級攻略.html">戒律治療</a></div></nav></header><div class="layout"><aside class="sidebar">${contents}</aside><main id="article" tabindex="-1"><article>${body}</article><footer><a href="index.html">回到職業總覽</a><p>內容與來源日期請參考各篇攻略。</p></footer></main></div></body></html>\n`;
   fs.writeFileSync(path.join(outputDir, name.replace(/\.md$/, '.html')), document);
   if (name === '全職業1-60升級攻略彙整.md') {
     fs.writeFileSync(path.join(outputDir, 'index.html'), document);
