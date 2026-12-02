@@ -1,0 +1,23 @@
+# 魔獸世界：永恆攻略
+
+繁體中文職業升級與專業技能攻略。內容、查核日期與適用限制請參閱各篇攻略。
+
+- [全職業 1–60 升級攻略彙整](全職業1-60升級攻略彙整.md)
+- [專業技能 1–300 升級攻略](Forever專業技能1-300升級攻略.md)
+- [攻略核對紀錄](攻略核對紀錄.md)
+- [專案交接與維護說明](docs/AI-Agent-專案交接.md)
+
+## 本機建置
+
+需要 Node.js 22.12 或更新版本。專案內附建置所需的 marked 套件封存檔，可離線安裝。
+
+```sh
+npm ci --offline --ignore-scripts --no-audit --no-fund
+npm run build
+```
+
+開啟 `html/index.html` 即可瀏覽。修改攻略 Markdown 後，請重新建置並檢查對應 HTML。建置不會刪除已移除來源的舊 HTML，需自行核對。
+
+## 網站發佈
+
+GitHub Pages 使用 GitHub Actions 發佈：在儲存庫的 Settings → Pages 將 Build and deployment 的 Source 設為 GitHub Actions。推送至 `main` 後，工作流程會重新建置並部署 `html/`；也可從 Actions 手動執行。

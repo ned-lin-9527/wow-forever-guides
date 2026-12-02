@@ -1,0 +1,14 @@
+{
+  "name": "wow-forever-guides",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build-html.cjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "marked": "file:vendor/marked-17.0.5.tgz"
+  }
+}
