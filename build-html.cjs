@@ -58,9 +58,11 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
       const page = document.replace(`<aside class="sidebar">${contents}</aside>`, '<aside class="sidebar"><a href="Hotfix-官方熱修.html">查看所有日期</a></aside>').replace(`<article>${body}</article>`, `<article>${article}</article>`).replace(`<title>${safeTitle}</title>`, `<title>${date} Hotfix｜魔獸永恆攻略</title>`).replace('<span>攻略內容</span></nav>', `<a href="Hotfix-官方熱修.html">Hotfix 日期索引</a><span aria-hidden="true">/</span><span>${date}</span></nav>`);
       fs.writeFileSync(path.join(outputDir, `hotfix-${date}.html`), page);
     }
+    // Preserve links published before the missing dates were added.
+    const legacyAnchors = ['2026-12-01', '2026-11-25', '2026-11-23', '2026-11-20', '2026-11-16', '2026-11-13', '2026-11-10'];
     const list = dates.map(([date], i) => {
-      const existing = entries.find((entry) => entry[2] === date);
-      return `<li${existing ? ` id="${existing[1]}"` : ''}><a href="hotfix-${date}.html"><time datetime="${date}">${date}</time><span>${i === 0 ? '最新公告' : '查看當日公告'}</span></a></li>`;
+      const legacyIndex = legacyAnchors.indexOf(date);
+      return `<li${legacyIndex >= 0 ? ` id="section-${legacyIndex + 1}"` : ''}><a href="hotfix-${date}.html"><time datetime="${date}">${date}</time><span>${i === 0 ? '最新公告' : '查看當日公告'}</span></a></li>`;
     }).join('');
     const index = `<h1>官方 Hotfix 日期索引</h1><p>依公告日期由新到舊排列。選擇日期後可查看本站已整理的重點，並連至該日官方完整公告。</p><blockquote><p>查核日期：2026-12-02（台灣時間）。實際生效時間可能依地區與例行維護而不同。11 月 12 日依官方論壇發文日期標示。</p></blockquote><ol class="hotfix-list">${list}</ol><p><a href="${official}">查看暴雪官方累積公告</a></p>`;
     const indexPage = document.replace(`<aside class="sidebar">${contents}</aside>`, '<aside class="sidebar"></aside>').replace(`<article>${body}</article>`, `<article>${index}</article>`).replace(`<title>${safeTitle}</title>`, '<title>官方 Hotfix 日期索引｜魔獸永恆攻略</title>');
