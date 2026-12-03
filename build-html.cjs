@@ -52,10 +52,17 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
       const entryIndex = entries.findIndex((entry) => entry[2] === date);
       let summary = entryIndex < 0 ? '<p>此日期尚未整理中文重點，請直接查看官方完整公告。</p>' : body.slice(entries[entryIndex].index, entries[entryIndex + 1]?.index ?? body.length);
       summary = summary.replace(/<h2 id="section-\d+">\d{4}-\d{2}-\d{2}<\/h2>/, '<h2 id="summary">中文重點</h2>');
+      const categories = [];
+      summary = summary.replace(/<h3>([^<]+)<\/h3>/g, (_, heading) => {
+        const id = `category-${categories.length + 1}`;
+        categories.push({ id, heading });
+        return `<h3 id="${id}">${heading}</h3>`;
+      });
+      const categoryNav = categories.length ? `<details class="contents" open><summary>本日分類</summary><nav aria-label="本日分類">${categories.map(({ id, heading }) => `<a href="#${id}">${heading}</a>`).join('')}</nav></details>` : '';
       const neighbors = [i > 0 ? `<a href="hotfix-${dates[i - 1][0]}.html">較新：${dates[i - 1][0]}</a>` : '', i + 1 < dates.length ? `<a href="hotfix-${dates[i + 1][0]}.html">較早：${dates[i + 1][0]}</a>` : ''].filter(Boolean).join('');
       const dateNote = date === '2026-11-12' ? '<p>此日期依官方論壇發文日期標示；該帖說明調整當日延後上線。</p>' : '';
       const article = `<h1>${date} 官方 Hotfix</h1><p>官方公告日期：${date}；實際生效時間請依所在地區與官方說明確認。</p>${dateNote}<p class="notice-link"><a href="${official}/${post}">閱讀此日期的官方完整更新（英文）</a>。以下為網站已整理的部分中文重點。</p>${summary}<nav class="hotfix-pagination" aria-label="其他日期">${neighbors}</nav>`;
-      const page = document.replace(`<aside class="sidebar">${contents}</aside>`, '<aside class="sidebar"><a href="Hotfix-官方熱修.html">查看所有日期</a></aside>').replace(`<article>${body}</article>`, `<article>${article}</article>`).replace(`<title>${safeTitle}</title>`, `<title>${date} Hotfix｜魔獸永恆攻略</title>`).replace('<span>攻略內容</span></nav>', `<a href="Hotfix-官方熱修.html">Hotfix 日期索引</a><span aria-hidden="true">/</span><span>${date}</span></nav>`);
+      const page = document.replace(`<aside class="sidebar">${contents}</aside>`, `<aside class="sidebar"><a href="Hotfix-官方熱修.html">查看所有日期</a>${categoryNav}</aside>`).replace(`<article>${body}</article>`, `<article>${article}</article>`).replace(`<title>${safeTitle}</title>`, `<title>${date} Hotfix｜魔獸永恆攻略</title>`).replace('<span>攻略內容</span></nav>', `<a href="Hotfix-官方熱修.html">Hotfix 日期索引</a><span aria-hidden="true">/</span><span>${date}</span></nav>`);
       fs.writeFileSync(path.join(outputDir, `hotfix-${date}.html`), page);
     }
     // Preserve links published before the missing dates were added.
