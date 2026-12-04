@@ -39,7 +39,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
   fs.writeFileSync(path.join(outputDir, name.replace(/\.md$/, '.html')), document);
   if (name === 'Hotfix-官方熱修.md') {
     const dates = [
-      ['2026-12-01', 17], ['2026-11-25', 16], ['2026-11-23', 15],
+      ['2026-12-03', 18], ['2026-12-01', 17], ['2026-11-25', 16], ['2026-11-23', 15],
       ['2026-11-20', 14], ['2026-11-19', 13], ['2026-11-17', 12],
       ['2026-11-16', 11], ['2026-11-13', 10], ['2026-11-12', 9],
       ['2026-11-11', 8], ['2026-11-10', 6], ['2026-11-09', 5],
@@ -71,7 +71,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
       const legacyIndex = legacyAnchors.indexOf(date);
       return `<li${legacyIndex >= 0 ? ` id="section-${legacyIndex + 1}"` : ''}><a href="hotfix-${date}.html"><time datetime="${date}">${date}</time><span>${i === 0 ? '最新公告' : '查看當日公告'}</span></a></li>`;
     }).join('');
-    const index = `<h1>官方 Hotfix 日期索引</h1><p>依公告日期由新到舊排列。選擇日期後可查看本站已整理的重點，並連至該日官方完整公告。</p><blockquote><p>查核日期：2026-12-02（台灣時間）。實際生效時間可能依地區與例行維護而不同。11 月 12 日依官方論壇發文日期標示。</p></blockquote><ol class="hotfix-list">${list}</ol><p><a href="${official}">查看暴雪官方累積公告</a></p>`;
+    const index = `<h1>官方 Hotfix 日期索引</h1><p>依公告日期由新到舊排列。選擇日期後可查看本站已整理的重點，並連至該日官方完整公告。</p><blockquote><p>查核日期：2026-12-04（台灣時間）。實際生效時間可能依地區與例行維護而不同。11 月 12 日依官方論壇發文日期標示。</p></blockquote><ol class="hotfix-list">${list}</ol><p><a href="${official}">查看暴雪官方累積公告</a></p>`;
     const indexPage = document.replace(`<aside class="sidebar">${contents}</aside>`, '<aside class="sidebar"></aside>').replace(`<article>${body}</article>`, `<article>${index}</article>`).replace(`<title>${safeTitle}</title>`, '<title>官方 Hotfix 日期索引｜魔獸永恆攻略</title>');
     fs.writeFileSync(path.join(outputDir, 'Hotfix-官方熱修.html'), indexPage);
   }
