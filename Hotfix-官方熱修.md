@@ -1,8 +1,61 @@
 # WoW Forever 官方 Hotfix 重點
 
-> 查核日期：2026-12-07（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
+> 查核日期：2026-12-09（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
 
 [查看暴雪官方累積 Hotfix 公告（英文）](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040)｜[攻略核對紀錄](攻略核對紀錄.md)
+
+## 2026-12-07
+
+> **官方已確認上線：**暴雪表示，先前公布的獵人調整已在上週上線，以下其餘職業調整隨後上線。公告未提供各區逐項時間；本站未進行遊戲實測。[官方本日公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040/20)
+
+### 共同：獵人與牧師天賦
+
+- 移除永恆早期開發時留下、意外可投入的部分獵人與牧師天賦，已投入的點數退還。暴雪沒有在公告中列出天賦名稱；登入後請檢查天賦與剩餘點數，勿假設所有角色都被重置。
+
+### 德魯伊：野性與坦克
+
+- Natural Reaction 的迴避加成由 1／2／3／4／5% 調為 2／4／6／8／10%；Thick Hide 每等級護甲由 0.66／1.33／2 調為 1／2／3。
+- Lacerate 每層武器傷害由 10% 提高至 20%；Maul 仇恨倍率由 1.75 改為 1.2，Lacerate 武器傷害由 3.33 改為 1.5、持續傷害由 3.33 改為 2.3，Primal Bite 由 3 改為 2.1。傷害與倍率同時變動，不能只憑倍率推論總仇恨變化。
+
+### 聖騎士：防護與神聖
+
+- Righteous Fury 的全仇恨加成由 33% 提高至 80%；Seal of Fury、Judgement of Fury、Holy Shield 傷害約降低 18%。Seal of Fury 傷害轉吸收由 50% 提高至 100%；Improved Righteous Fury 啟用期間減傷由 3／6／9% 提高至 4／8／12%。
+- Holy Shock 修正係數前的基礎治療提高 20%；Oath of Light 效益約提高 50%。
+
+### 牧師：暗影
+
+- Shadow Weaving 每層對施法者自身暗影傷害的加成由 2% 提高至 3%；Improved Mind Flay 對後續每跳的增傷由 10／20% 改為 18／25%。
+
+### 盜賊：共通、刺殺、戰鬥與敏銳
+
+- Eviscerate 傷害提高 11%，Deadly Poison 提高 35%，Instant Poison 提高 20%，Garrote 和 Rupture 各提高 18%。
+- 刺殺：Mutilate 由 90% 武器傷害提高至 100%，對中毒目標額外傷害由 20% 提高至 50%。
+- 戰鬥：Aggression 對 Eviscerate 與 Sinister Strike 的傷害加成由 5／10／15% 提高至 10／20／30%。
+- 敏銳：Hemorrhage 武器傷害由 100% 提高至 145%，匕首由 145% 提高至 210%；對自身 Rupture 與 Garrote 的傷害加成由 15% 提高至 40%。Boot Knife 觸發後下一次終結技額外減少 10 能量；Death Mark 儲存傷害上限提高 50%。
+
+### 薩滿：元素與增強
+
+- 元素：Call of Thunder 額外使 Lightning Bolt 與 Chain Lightning 的法力消耗降低 50%；Lightning Mastery 冷卻由 3 分鐘縮短至 2 分鐘。
+- 增強：Maelstrom Weapon 另依天賦等級增加 1／3／5／7／9% 法術命中，並依 Maelstrom 層數增加 Lightning Bolt 傷害，每層依天賦等級增加 3／6／9／12／15%。
+
+### 副本與戰利品
+
+- 遭遇戰的拾取綁定獎勵限擊敗首領時在場的玩家取得，包括厄運之槌最後的 Tribute 寶箱。
+
+### 物品與套裝
+
+- Potion of Demon Slaying、Potion of Beast Slaying 修正為分別對惡魔、野獸提供遠程攻擊強度。
+- 修正部分物品提供的熟練未顯示，例如 Deathbone 套裝五件效果；暴雪說明這是**顯示錯誤**。此公告並未逐項確認其他團隊套裝的效果變動，見[套裝查核](套裝效果變動-20261204.md)。
+- Soul Link 轉移傷害為 0 時，Draconic Infused Emblem 不再因此觸發；Whitemane’s Chapeau 現可正確縮短德魯伊 Revive 的施法時間。
+
+### 專業技能
+
+- 裁縫：修正 Pattern: Cenarion Herb Bag 未顯示在 Mishta 商品清單的問題。
+
+### 任務
+
+- 燃燒平原「A Taste of Flame」：擊敗 Frenzied Black Drake 取得的 Black Dragonflight Molt 現可讓隊伍成員各自取得。
+- 荒蕪之地「Badlands Reagent Run」：任務顯示更多可取得 Buzzard Gizzard 的禿鷲位置，該區禿鷲數量也增加。
 
 ## 2026-12-04
 
@@ -18,7 +71,7 @@
 
 ### 後續預告
 
-- 暴雪另行預告 12 月 4 日與 7 日分批進行職業調整，獵人內容已列入本日正式 Hotfix；其餘內容及實際生效狀態見[職業調整預告](職業調整預告-20261207.md)。
+- 暴雪另行預告 12 月 4 日與 7 日分批進行職業調整，獵人內容已列入本日正式 Hotfix；其餘職業內容已在 [12 月 7 日職業調整紀錄](職業調整預告-20261207.md) 確認上線。
 
 ## 2026-12-03
 
