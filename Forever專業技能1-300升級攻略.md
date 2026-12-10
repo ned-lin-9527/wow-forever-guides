@@ -1,5 +1,7 @@
 # 魔獸世界：永恆（Forever）專業技能 1～300 升級攻略
 
+> **2026-12-08～09 官方 Hotfix：**工匠委託已由每日改為一次性，聲望、金錢、等級與新任務有所調整；多種聲望配方成本降低，但官方未列全部新材料。Mooncloth Boots 學習與工程、製皮商人配方亦已修正；兩項 Deflection 附魔現正確提供 +5 防禦。詳見 [12 月 8 日](hotfix-2026-12-08.html)與 [12 月 9 日](hotfix-2026-12-09.html) Hotfix。 [官方來源](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040)
+
 > **2026-12-07 官方 Hotfix：**裁縫 Pattern: Cenarion Herb Bag 未顯示在 Mishta 商品清單的問題已修正。[官方公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040/20)
 
 整理日期：2026-11-23。主要來源為本次對話提供的 21 張截圖，採用圖片右側「永恆現行（Forever）」路線，涵蓋裁縫、鍛造、附魔、工程學、鍊金術、烹飪及製皮。裁縫 191～214 級銜接於 2026-11-25 依外部資料修正，詳見下方來源。

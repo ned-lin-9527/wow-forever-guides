@@ -1,8 +1,66 @@
 # WoW Forever 官方 Hotfix 重點
 
-> 查核日期：2026-12-09（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
+> 查核日期：2026-12-10（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
 
 [查看暴雪官方累積 Hotfix 公告（英文）](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040)｜[攻略核對紀錄](攻略核對紀錄.md)
+
+## 2026-12-09
+
+### 副本
+
+- 斯坦索姆：Premium Grimm Tobacco 現應穩定召喚 Ezra Grimm；Grand Crusader Dathrohan 生命降至 40% 時應一律變身。
+
+### 世界增益與物品
+
+- Warchief’s Blessing、Might of Stormwind、Rallying Cry of the Dragonslayer 現可影響六個主城的玩家；前兩者不再影響 Durotar、The Barrens、Elwynn Forest、Westfall、Redridge Mountains。暴雪說明玩家仍可前往附近主城取得增益。
+- Darkmoon Faire Decks 現可正常使用。
+
+### 專業技能：附魔
+
+- Enchant Bracer - Lesser Deflection 與 Enchant Necklace - Deflection 現提供標示的 +5 防禦，先前錯誤地只有 +2。
+
+### 任務
+
+- 「The Man in the Iron Chains」：在 Alcaz Prison 最終首領附近救出 Mason Connery 後，可在副本入口向他交任務。
+- 聖騎士完成「Elrick, Paladin of the Silver Hand」後若漏取或遺失「The Bloody Missive」起始道具，可向 Theramore Inn 的 Bartender Lillian 購買。
+- Searing Gorge「Release Them」取得 Twilight Artifact 的等待時間大幅縮短；「Amulet of Secrets」的 Magregan Deepshadow 重生時間已調整。
+- 「Wet Job」的 Carved Figurine 改善手把操作互動。
+
+## 2026-12-08
+
+### 獵人
+
+- 寵物命中修正：此前獲得過多命中，現依獵人的遠程命中機率取得命中；Summon Hawk 先前傷害降低過多的問題已修正，官方未列修正後數值。
+- 所有寵物基礎生命與生命成長各提高 25%；寵物自動攻擊傷害降低 20%，用以修正先前意外增傷；Mend Pet 治療提高 25%。
+
+### 聖騎士與術士
+
+- 部分聖騎士或術士取得 40 級職業坐騎後可能沒有學會 Apprentice riding；完成對應任務者嘗試召喚職業坐騎即可補授騎術。
+- 術士寵物基礎生命與生命成長各提高 25%，自動攻擊傷害降低 20%；Health Funnel 治療提高 25%。
+
+### 物品與套裝觸發
+
+- Iceblade Hacker、Warblade of Caer Darrow、Dreadfrost Saber 及 Defias Enforcer’s Garb 套裝效果，修正被不造成傷害的攻擊錯誤觸發、或被 Execute 錯誤觸發兩次的問題。這是具名套裝觸發修正，不代表先前首個團隊套裝報導已獲逐項證實。
+- Revelation Enchant 不再被 Holy Shock 與 Light’s Vigil 的初始施放錯誤消耗，導致無法爆擊；官方說明兩者應能正確受益。
+
+### 生命恢復與吸收
+
+- 下列治療量提高 25%：各等級 Healthstone、Whipper Root Tuber、Enriched Manna Biscuit、Alterac Manna Biscuit、Ankh of Life、Major／Minor Recombobulator、Orb of Noh’Orahil、Orb of Dar’Orahil、Tea with Sugar、Crystal Restore、Night Dragon’s Breath、Razorlash Root、Restoring Balm、Tessa’s Tonic。Tea with Sugar、Razorlash Root、Tessa’s Tonic 的法力恢復未提高，提示文字將更新。
+- Arena Grand Master、Mark of the Red Flight 的火焰吸收、各版本 Talisman of Arathor 與 Defiler’s Talisman、Gnomish Harm Prevention Belt、Blazing Emblem 的火焰吸收、Jang’thraze the Protector 觸發吸收皆提高 25%。
+- Lesser Arcanum of Constitution 提供的生命提高 50%；提示文字將於後續更新。
+
+### 專業技能與工匠委託
+
+- 暴雪表示多種聲望配方的製作成本大幅降低，聲望收益提高，等級需求調整以符合專業技能階段；官方未在此逐張列出材料，製作前請查看遊戲內配方。
+- Craftsman’s Writs 由每日任務改為一次性任務。Journeyman 委託提供 175 聲望（原 75）、最多 1 金（原 50 銀）；Expert 提供 225（原 125）、最多 2 金 50 銀（原 1 金），要求角色 20 級；Artisan 提供 300（原 200）、最多 6 金（原 2 金），要求角色 35 級。
+- Dokimi 與 Marcy Baker 新增一次性任務：「You’re Hired!」須完成「Shipping Label」，交付 3 個已裝滿 Waylaid Crates，獲 3000 聲望、25 Merchant’s Favor 及 Sealed Journeyman Writ；「Special Deliveries」須先完成前者，完成 3 份工匠委託後獲 4000 聲望、30 Merchant’s Favor，並選擇一份 Journeyman／Expert／Artisan 密封委託。此變更後完成的委託，即使尚未接取後者也會追溯計入。
+- 調整箱子與委託的分布，委託略為常見；即使尚未取得需求物品，地圖也會標示目的地。修正 Wool Cloth、Silk Cloth、Mageweave Cloth、Runecloth、Golden Power Cores 裝箱後交付箱子階級過低。
+- 工程學：Xizzer Fizzbolt 再次販售 Schematic: Gyrofreeze Ice Reflector。製皮：Leonard Porter 與 Werg Thickblade 再次販售 Pattern: Stormshroud Pants。裁縫：完成「Sacred Cloth」應正確學會 Mooncloth Boots；缺少配方者可在裁縫超過 240 時與 Meilosh 對話重新學習。
+
+### 任務與種族
+
+- 「More Valuable Than Gold」取得的文件盒改為拾取綁定。聖騎士「A Lesson in Divinity」遺失 Symbol of Life 時，Danitha Morr 現應更穩定提供替代品；「Old Fire-Eye」的 Moonsilver Blade 不再可賣商人，遺失者可向 Tarren Mill 的 Ott 購買。
+- 不死族 Touch of the Grave 傷害改為最大生命的 4%（原 5%）；官方文字另稱治療提高 25%，但同時標示「healing unchanged」。這兩處表述存在歧義，實際治療變化待官方澄清或實測。
 
 ## 2026-12-07
 

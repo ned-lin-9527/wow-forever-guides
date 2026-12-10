@@ -39,7 +39,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
   fs.writeFileSync(path.join(outputDir, name.replace(/\.md$/, '.html')), document);
   if (name === 'Hotfix-官方熱修.md') {
     const dates = [
-      ['2026-12-07', 20], ['2026-12-04', 19], ['2026-12-03', 18], ['2026-12-01', 17], ['2026-11-25', 16], ['2026-11-23', 15],
+      ['2026-12-09', null], ['2026-12-08', null], ['2026-12-07', 20], ['2026-12-04', 19], ['2026-12-03', 18], ['2026-12-01', 17], ['2026-11-25', 16], ['2026-11-23', 15],
       ['2026-11-20', 14], ['2026-11-19', 13], ['2026-11-17', 12],
       ['2026-11-16', 11], ['2026-11-13', 10], ['2026-11-12', 9],
       ['2026-11-11', 8], ['2026-11-10', 6], ['2026-11-09', 5],
@@ -61,7 +61,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
       const categoryNav = categories.length ? `<details class="contents" open><summary>本日分類</summary><nav aria-label="本日分類">${categories.map(({ id, heading }) => `<a href="#${id}">${heading}</a>`).join('')}</nav></details>` : '';
       const neighbors = [i > 0 ? `<a href="hotfix-${dates[i - 1][0]}.html">較新：${dates[i - 1][0]}</a>` : '', i + 1 < dates.length ? `<a href="hotfix-${dates[i + 1][0]}.html">較早：${dates[i + 1][0]}</a>` : ''].filter(Boolean).join('');
       const dateNote = date === '2026-11-12' ? '<p>此日期依官方論壇發文日期標示；該帖說明調整當日延後上線。</p>' : '';
-      const article = `<h1>${date} 官方 Hotfix</h1><p>官方公告日期：${date}；實際生效時間請依所在地區與官方說明確認。</p>${dateNote}<p class="notice-link"><a href="${official}/${post}">閱讀此日期的官方完整更新（英文）</a>。以下為網站已整理的部分中文重點。</p>${summary}<nav class="hotfix-pagination" aria-label="其他日期">${neighbors}</nav>`;
+      const article = `<h1>${date} 官方 Hotfix</h1><p>官方公告日期：${date}；實際生效時間請依所在地區與官方說明確認。</p>${dateNote}<p class="notice-link"><a href="${official}${post ? `/${post}` : ''}">閱讀此日期的官方完整更新（英文）</a>。以下為網站已整理的部分中文重點。</p>${summary}<nav class="hotfix-pagination" aria-label="其他日期">${neighbors}</nav>`;
       const page = document.replace(`<aside class="sidebar">${contents}</aside>`, `<aside class="sidebar"><a href="Hotfix-官方熱修.html">查看所有日期</a>${categoryNav}</aside>`).replace(`<article>${body}</article>`, `<article>${article}</article>`).replace(`<title>${safeTitle}</title>`, `<title>${date} Hotfix｜魔獸永恆攻略</title>`).replace('<span>攻略內容</span></nav>', `<a href="Hotfix-官方熱修.html">Hotfix 日期索引</a><span aria-hidden="true">/</span><span>${date}</span></nav>`);
       fs.writeFileSync(path.join(outputDir, `hotfix-${date}.html`), page);
     }
@@ -71,7 +71,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
       const legacyIndex = legacyAnchors.indexOf(date);
       return `<li${legacyIndex >= 0 ? ` id="section-${legacyIndex + 1}"` : ''}><a href="hotfix-${date}.html"><time datetime="${date}">${date}</time><span>${i === 0 ? '最新公告' : '查看當日公告'}</span></a></li>`;
     }).join('');
-    const index = `<h1>官方 Hotfix 日期索引</h1><p>依公告日期由新到舊排列。選擇日期後可查看本站已整理的重點，並連至該日官方完整公告。</p><blockquote><p>查核日期：2026-12-09（台灣時間）。實際生效時間可能依地區與例行維護而不同。11 月 12 日依官方論壇發文日期標示。</p></blockquote><p class="notice-link"><a href="職業調整預告-20261207.html">12 月 4 日與 7 日職業調整：官方已確認上線</a></p><p class="notice-link"><a href="套裝效果變動-20261204.html">12 月 4 日團隊套裝變動：第三方報導，待驗證</a></p><ol class="hotfix-list">${list}</ol><p><a href="${official}">查看暴雪官方累積公告</a></p>`;
+    const index = `<h1>官方 Hotfix 日期索引</h1><p>依公告日期由新到舊排列。選擇日期後可查看本站已整理的重點，並連至該日官方完整公告。</p><blockquote><p>查核日期：2026-12-10（台灣時間）。實際生效時間可能依地區與例行維護而不同。11 月 12 日依官方論壇發文日期標示。</p></blockquote><p class="notice-link"><a href="職業調整預告-20261207.html">12 月 4 日與 7 日職業調整：官方已確認上線</a></p><p class="notice-link"><a href="套裝效果變動-20261204.html">12 月 4 日團隊套裝變動：第三方報導，待驗證</a></p><ol class="hotfix-list">${list}</ol><p><a href="${official}">查看暴雪官方累積公告</a></p>`;
     const indexPage = document.replace(`<aside class="sidebar">${contents}</aside>`, '<aside class="sidebar"></aside>').replace(`<article>${body}</article>`, `<article>${index}</article>`).replace(`<title>${safeTitle}</title>`, '<title>官方 Hotfix 日期索引｜魔獸永恆攻略</title>');
     fs.writeFileSync(path.join(outputDir, 'Hotfix-官方熱修.html'), indexPage);
   }
