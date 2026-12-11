@@ -1,8 +1,44 @@
 # WoW Forever 官方 Hotfix 重點
 
-> 查核日期：2026-12-10（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
+> 查核日期：2026-12-11（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
 
 [查看暴雪官方累積 Hotfix 公告（英文）](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040)｜[攻略核對紀錄](攻略核對紀錄.md)
+
+## 2026-12-10
+
+> **官方確認已上線：**暴雪另以[團隊副本調整公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356/1)列出以下熱修。查核時累積 Hotfix 清單最新仍為 12 月 9 日；此分頁依獨立公告日期整理，並非累積清單新條目。
+
+### Barrow Deeps：一般敵人
+
+- 所有敵人的近戰傷害降低 25%。Deepfrost Webspinner 的 Poison Spray 傷害降低 12%；Deepfrost Matriarch 的 Poison Charge 持續傷害跳傷頻率降低；Deepscar Wendigo 的 Frost Breath 傷害降低 10%；Deepscar Hunter 的 Rend Flesh 傷害降低 10%。
+- Deepscar Brute：War Stomp 傷害降低 30%、Cleave 傷害降低 40%，連鎖目標由 5 個減至 3 個；Execute 傷害降低 30%。
+
+### Barrow Deeps：首領
+
+- **Chillhowl：**生命降低 20%、Blizzard 傷害降低 10%；修正 Stalagmite Upheaval 一次施放可能命中同一玩家兩次。
+- **Khalith the Dreadspinner：**首領與 Broodweaver Arrax 生命各降低 10%；Ruinous Blight 首次命中傷害降低 10%，持續傷害不變。
+- **Amethrax：**Geode Pulse 傷害降低 10%。
+- **Elder Tangleclaw：**首領、四種圖騰（地、火、風、水）與 Crushing Waters 的生命各降低 20%。
+- **Well of Sorrow：**首領與 Corrupted Tears 生命各降低 20%；Power Overwhelming 每層傷害降低 20%。
+
+### Hyjal Summit：一般敵人
+
+- 所有敵人的近戰傷害降低 25%。Snow Giant 的 Frostbolt Volley 目標數由 15 降至 10、傷害提高 20%、施放頻率降低；Frost Nova 傷害降低 50%。
+
+### Hyjal Summit：首領
+
+- **Bandalar：**首領與 Treants 生命各降低 20%，Thorns 光環傷害降低 15%。
+- **Time-Lost Battalion：**Chaotic Attack 與 Phasic Rend 傷害各降低 10%。
+- **Old Gloomlurker：**Mist-Forgotten Horrors 生命降低 25%，Gruesome Wail 傷害降低 10%。
+- **Elder Minderel：**首領與 Ala’ro 生命各降低 10%，Moonfire 的直接與持續傷害各降低 10%。
+- **Ancient of Decay：**生命與 Mycosis 傷害各降低 20%。
+- **Gharalis：**Boiling Scream 初始傷害降低 10%，持續傷害降低 20%。
+- **Anara Chillwind：**生命、Lunar Cascade 與 Singularity 持續傷害各降低 20%；Starfall 落地時間延後 0.5 秒，新增落點視覺提示，並在施法結束時鎖定目標位置。
+- **The Wild King：**Dreamfall 傷害降低 10%；修正有時無法施放 Dreamfall 或 Convoke the Spirits 的問題。
+
+### 已知問題：任務獎勵
+
+- 暴雪表示「The Wild King Must Die」目前不提供獎勵，預計下週修正；修正前完成任務的玩家，官方將於後續 Hotfix 補發獎勵。具體修正與補發時間尚未公布。
 
 ## 2026-12-09
 

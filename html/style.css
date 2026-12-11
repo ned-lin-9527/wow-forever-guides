@@ -138,3 +138,14 @@ h3[id] { scroll-margin-top: 1.5rem; }
 .hotfix-list time { color: var(--text); font-size: 1.1rem; font-weight: 700; }
 .hotfix-list span { color: var(--link); font-size: .88rem; }
 .hotfix-pagination { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+
+/* 依攻略表格呈現的配點順序；非遊戲內樹狀位置。 */
+.talent-visual { margin: 1.5rem 0; padding: 1.2rem; background: var(--raised); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+.talent-visual h3 { margin: 0 0 .4rem; }
+.talent-visual p { color: var(--muted); margin: 0 0 1rem; font-size: .9rem; }
+.talent-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .65rem; list-style: none; margin: 0; padding: 0; }
+.talent-steps li { display: flex; gap: .7rem; align-items: flex-start; min-width: 0; padding: .7rem; background: var(--surface); border: 1px solid var(--line); }
+.talent-step-icon { flex: 0 0 2.2rem; height: 2.2rem; display: grid; place-items: center; border: 1px solid var(--accent); color: var(--accent); font-weight: 700; }
+.talent-step-copy { display: grid; gap: .12rem; line-height: 1.35; }
+.talent-step-copy strong { color: var(--text); overflow-wrap: anywhere; font-size: .91rem; }
+.talent-step-level, .talent-step-points { color: var(--muted); font-size: .78rem; }
