@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { marked } = require('marked');
+const { classTree, legacyTree } = require('./talent-trees.cjs');
 
 const root = __dirname;
 const outputDir = path.join(root, 'html');
@@ -59,7 +60,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
     let found = false;
     body = body.replace(tablePattern, (table) => {
       found = true;
-      return `<section class="talent-visual" aria-label="逐級天賦圖解"><h3>逐級天賦圖解</h3><p>依序點選；圖中數字是步驟，不是遊戲內圖示或天賦樹位置。<a href="https://www.x1x.tw/wow/talents/${classPages[name]}/">查看完整天賦樹模擬器</a>（需依下列路線自行配點）。</p>${visualSteps(table, 'class')}</section>${table}`;
+      return `${classTree(classPages[name], table)}<section class="talent-visual" aria-label="逐級天賦圖解"><h3>逐級天賦圖解</h3><p>依序點選；圖中數字是步驟，不是遊戲內圖示或天賦樹位置。<a href="https://www.x1x.tw/wow/talents/${classPages[name]}/">查看完整天賦樹模擬器</a>（需依下列路線自行配點）。</p>${visualSteps(table, 'class')}</section>${table}`;
     });
     if (!found) throw new Error(`找不到逐級天賦表：${name}`);
   }
@@ -68,7 +69,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
     body = body.replace(/<div class="table-wrap"><table>\s*<thead>\s*<tr>\s*<th[^>]*>(?:可用點數|順序)<\/th>[\s\S]*?<\/table><\/div>/g, (table) => {
       count++;
       const visual = visualSteps(table, count === 1 ? 'legacy-range' : 'legacy');
-      return `<section class="talent-visual" aria-label="傳承配點圖解"><h3>傳承配點圖解</h3><p>依序投入；圖中數字代表步驟，並非遊戲內圖示或樹狀位置。<a href="https://www.x1x.tw/wow/legacy/">開啟完整傳承樹規劃器</a>，依本方案自行配點。</p>${visual}</section>${table}`;
+      return `${legacyTree(table, count === 1 ? 'legacy-range' : 'legacy')}<section class="talent-visual" aria-label="傳承配點圖解"><h3>傳承配點圖解</h3><p>依序投入；圖中數字代表步驟，並非遊戲內圖示或樹狀位置。<a href="https://www.x1x.tw/wow/legacy/">開啟完整傳承樹規劃器</a>，依本方案自行配點。</p>${visual}</section>${table}`;
     });
     if (count !== 3) throw new Error(`傳承配點表數量不符：${count}`);
   }

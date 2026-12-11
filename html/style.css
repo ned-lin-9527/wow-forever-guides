@@ -149,3 +149,24 @@ h3[id] { scroll-margin-top: 1.5rem; }
 .talent-step-copy { display: grid; gap: .12rem; line-height: 1.35; }
 .talent-step-copy strong { color: var(--text); overflow-wrap: anywhere; font-size: .91rem; }
 .talent-step-level, .talent-step-points { color: var(--muted); font-size: .78rem; }
+
+/* 依版本化資料顯示實際天賦節點；窄螢幕可水平捲動。 */
+.talent-trees { margin: 1.8rem 0; padding: 1rem; background: #101d25; border: 1px solid var(--line); }
+.talent-trees h3 { margin: 0 0 .5rem; }
+.talent-trees > p { color: var(--muted); font-size: .87rem; }
+.trees-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
+.trees-row { display: grid; grid-template-columns: repeat(3, 270px); gap: .75rem; min-width: max-content; }
+.tree-panel { background: #172630; border: 1px solid #3c515b; padding: .7rem .45rem; }
+.tree-panel h4 { display: flex; justify-content: space-between; gap: .5rem; margin: 0 0 .7rem; color: #e5d3a2; font-size: .94rem; }
+.tree-panel h4 span { color: #a9b8b9; font-size: .8rem; }
+.tree-grid { display: grid; position: relative; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(var(--rows), 90px); gap: 0; }
+.tree-grid svg { position: absolute; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.tree-grid line { stroke: #ac9d6e; stroke-width: 3; opacity: .6; }
+.tree-grid polygon { fill: #d0bf87; }
+.tree-node { grid-column: var(--col); grid-row: var(--row); z-index: 1; min-width: 0; position: relative; text-align: center; line-height: 1.15; }
+.tree-icon { display: block; width: 42px; height: 42px; margin: auto; background-size: 100% 300%; background-position: center top; border: 2px solid #58636a; filter: grayscale(1) brightness(.65); }
+.tree-node.is-selected .tree-icon { border-color: #d5b85f; filter: none; }
+.tree-node b { position: absolute; top: 30px; left: calc(50% + 4px); padding: 1px 3px; background: #0d161a; color: #f5d87d; font-size: .7rem; border: 1px solid #59625b; }
+.tree-node-label { display: block; margin: .25rem auto 0; color: #b8c2c3; font-size: .67rem; max-width: 62px; overflow-wrap: anywhere; }
+.tree-node.is-selected .tree-node-label { color: #f1e6c9; }
+.tree-credit { border-top: 1px solid var(--line); padding-top: .7rem; }
