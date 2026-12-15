@@ -1,5 +1,7 @@
 # 魔獸世界：永恆（Forever）專業技能 1～300 升級攻略
 
+> **2026-12-15 官方公告複核：**12 月 11 日多項鍊金配方材料降低，30 分鐘屬性藥劑改為 1 小時；分解製作的團本物品不再獲得 Malleable Essence of Nature。逐項配方請見 [12 月 11 日 Hotfix](hotfix-2026-12-11.html)。 [暴雪累積公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040)
+
 > **2026-12-08～09 官方 Hotfix：**工匠委託已由每日改為一次性，聲望、金錢、等級與新任務有所調整；多種聲望配方成本降低，但官方未列全部新材料。Mooncloth Boots 學習與工程、製皮商人配方亦已修正；兩項 Deflection 附魔現正確提供 +5 防禦。詳見 [12 月 8 日](hotfix-2026-12-08.html)與 [12 月 9 日](hotfix-2026-12-09.html) Hotfix。 [官方來源](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040)
 
 > **2026-12-07 官方 Hotfix：**裁縫 Pattern: Cenarion Herb Bag 未顯示在 Mishta 商品清單的問題已修正。[官方公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040/20)

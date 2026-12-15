@@ -1,12 +1,95 @@
 # WoW Forever 官方 Hotfix 重點
 
-> 查核日期：2026-12-11（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
+> 查核日期：2026-12-15（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
 
 [查看暴雪官方累積 Hotfix 公告（英文）](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040)｜[攻略核對紀錄](攻略核對紀錄.md)
 
+## 2026-12-14
+
+### 職業：法師
+
+- Winter’s Chill 使用 Frostbolt 觸發的機率，依所施放等級的施法時間與最高等級施法時間比較。官方舉例：點出 Improved Frostbolt 時，1 秒施法有 40% 機率；未點該天賦時，1.5 秒施法有 50% 機率。目的在於不論寒冰箭等級，平均疊滿五層所需時間接近施放五次最高等級寒冰箭。
+
+### 副本與團隊副本
+
+- Barrow Deeps：修正 Well of Sorrow 的 Power Overwhelming 與 Clearcasting 同時存在時無法施法。
+- Hyjal Summit：大幅降低 Underdusk Frenzies 的近戰強度。
+- 修正 Power Overwhelming 可被帶出團隊副本的問題。
+
+### 團隊副本裝備
+
+- Barrow Deeps、Hyjal Summit、Onyxia’s Lair 遭遇戰的大多數裝備獎勵小幅強化。暴雪未在此公告逐項列出物品屬性；這項官方確認不能直接證明其他第三方資料中的各套裝效果。請依遊戲內裝備核對。
+
+### NPC 與任務
+
+- Argent Dawn 軍需官 Miranda Breechlock 為部落玩家補發 commission 時不再出現亂碼對話。
+- Mount Hyjal 的 Summit of Eternity 飛行點增派守衛，以減少衝突。
+- 暴風城「The True Masters」期間，Lady Katrana Prestor 與 Highlord Bolvar Fordragon 在「The Great Masquerade」進行時會維持可互動較長時間。
+
+## 2026-12-11
+
+### 職業：法師
+
+- Ice Barrier 的 1～2 級基礎吸收提高 20%、3 級提高 10%，4 級不變。
+- Mana Shield 的 1～4 級基礎吸收提高 20%、5 級提高 8%，6 級不變。
+- Fire Ward 與 Frost Ward 的 1～3 級基礎吸收提高 30%、4 級提高 15%，5 級不變。
+
+### 職業：牧師與術士
+
+- 牧師 Power Word: Shield 的 1～6 級基礎吸收提高 30%、7 級提高 20%、8 級提高 15%、9 級提高 7%，10 級不變。
+- 術士 Drain Life 的 1～4 級基礎效果提高 20%、5 級提高 9%，6 級不變。暴雪說明此批低等級技能調整旨在改善升級體驗，不提高 60 級角色強度。
+
+### 副本、團隊副本與敵人
+
+- Hyjal Summit 的 Anara Chillwind：Singularity 與 Starfall 傷害各降低 35%，且現在可被抵抗；Starfall 起始冷卻增加 2 秒。Lunar Mark 冷卻增加 7 秒、目標數由 6 減至 5、傷害降低 4%；Lunar Fire 冷卻減少 2 秒；Lunar Venting 傷害降低 35%。
+- 移除冬泉谷 Barrow Deeps 入口外直接出現的兩名敵人。
+
+### 鍊金：持續時間
+
+- 原持續 30 分鐘、增加屬性的所有 Elixir 改為 1 小時；原本 1 小時的藥劑及短時間功能／趣味藥水不變。Winterfall Firewater 與 Distilled Firewater 由 20 分鐘改為 30 分鐘。
+
+### 鍊金：精煉藥劑材料
+
+| 配方 | 更新後材料 | 原材料 |
+|---|---|---|
+| Flask of the Titans | 20 Gromsblood、6 Stonescale Oil | 30 Gromsblood、10 Stonescale Oil |
+| Flask of Distilled Wisdom | 20 Dreamfoil、6 Icecap | 30 Dreamfoil、10 Icecap |
+| Flask of Supreme Power | 20 Dreamfoil、6 Mountain Silversage | 30 Dreamfoil、10 Mountain Silversage |
+| Flask of Chromatic Resistance | 20 Icecap、6 Mountain Silversage | 30 Icecap、10 Mountain Silversage |
+
+### 鍊金：其他藥劑材料
+
+- Greater Mageblood Elixir：2 Blindweed、1 Arthas’ Tears（原 3、2）；Elixir of the Phalanx：2 Sungrass（原 4）。
+- Elixir of Ferocity、Elixir of the Grizzly：各需 2 Gromsblood（原各 3）；Elixir of Cunning：1 Gromsblood（原 2）；Elixir of the Whale：2 Dreamfoil（原 3）。
+- Elixir of Sages、Elixir of the Owl：各需 3 Dreamfoil（原 4）及 Crystal Vial（原 Imbued Vial）。
+- Elixir of Shadow Power：2 Ghost Mushroom（原 3）；Greater Arcane Elixir：2 Dreamfoil（原 3）。
+- Elixir of Nature Power：3 Golden Sansam、1 Sungrass（原 4、2）；Elixir of Wicked Regeneration：1 Dreamfoil（原 2）。
+- Elixir of Greater Spirit 與 Greater Cleric’s Elixir：各需 2 Arthas’ Tears（原各 3）；Elixir of Greater Fortitude：3 Sungrass（原 4）；Distilled Firewater：1 Gromsblood（原 2）。
+- Major Mana Potion：2 Dreamfoil、1 Icecap（原 3、2）；Superior Mana Potion：1 Sungrass、1 Blindweed（原 2、2）；Mighty Rage Potion：2 Gromsblood（原 3）。
+- Major Mender’s Potion：2 Dreamfoil（原 3）及 Crystal Vial（原 Imbued Vial）；Major Frenzy Potion：2 Plaguebloom（原 3）及 Crystal Vial（原 Imbued Vial）；Major Spellblasting Potion 改用 Crystal Vial（原 Imbued Vial）。
+
+### 附魔與獎勵
+
+- 分解製作的團隊副本物品不再獲得 Malleable Essence of Nature。
+- Damaged Undermine Supply Crate 的材料產量大幅提高，更偏重需求高的團本藥草，稀有額外材料機率提高；新增 Dark Rune 和 Death Lotus，既有稀有物品產量增加。不再提供 Raw Winter Squid、Stonescale Eel、Devilsaur Leather 或 Huge Emerald。
+
 ## 2026-12-10
 
-> **官方確認已上線：**暴雪另以[團隊副本調整公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356/1)列出以下熱修。查核時累積 Hotfix 清單最新仍為 12 月 9 日；此分頁依獨立公告日期整理，並非累積清單新條目。
+> **官方確認已上線：**暴雪另以[團隊副本調整公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356/1)列出以下熱修。其後暴雪累積 Hotfix 亦收錄同日其他修正；本頁已一併補入。[官方累積公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040)
+
+### 職業：獵人
+
+- Explosive Trap 命中不穩定、不同獵人的 Explosive Trap 無法同時存在於目標，以及無法觸發 Entrapment 的問題已修正；不同獵人的 Frost Trap 也可同時存在於目標。
+
+### 其他副本與敵人
+
+- Blackrock Spire：Rend Blackhand、Pyroguard Emberseer、Lord Valthalak 現列為精英；Chromatic Elite Guards 會隨 General Drakkisath 重生。Ruins of Lordaeron 的 Ghoul Plague 效果降低。
+- Felblood Scar 的 Ashen Acolyte 不再總是在最遠距離不斷施放 Shadow Bolt，現有機會使用其他法術。Riverglades 的 Murloc Tideskimmer 使用 Drink Healing Potion 的治療量降低，並新增 1.5 秒施法時間。
+
+### 物品、PvP 與任務
+
+- Draconic Infused Emblem 現正確設定為唯一裝備；戰歌峽谷奪旗榮譽由 80 提高至 180。
+- Searing Gorge「Suntara Stones」與 Singed Letter 道具會在刪除／放棄時相互清除；若曾完成護送 Dorius，可不必再次護送便取得他倒下附近的信件。
 
 ### Barrow Deeps：一般敵人
 
