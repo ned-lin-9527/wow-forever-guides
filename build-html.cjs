@@ -32,7 +32,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
     '戰士升級攻略.md': 'warrior', '戰士深防護升級攻略.md': 'warrior', '聖騎士升級攻略.md': 'paladin',
     '獵人升級攻略.md': 'hunter', '盜賊升級攻略.md': 'rogue',
     '牧師升級攻略.md': 'priest', '牧師戒律副本治療升級攻略.md': 'priest',
-    '薩滿升級攻略.md': 'shaman', '薩滿元素升級攻略.md': 'shaman', '法師升級攻略.md': 'mage',
+    '薩滿升級攻略.md': 'shaman', '薩滿元素升級攻略.md': 'shaman', '法師升級攻略.md': 'mage', '法師冰霜AOE刷怪升級攻略.md': 'mage',
     '術士升級攻略.md': 'warlock', '德魯伊升級攻略.md': 'druid',
   };
   const plain = (html) => html.replace(/<[^>]*>/g, '').trim();
@@ -159,7 +159,7 @@ const roleCards = [
 const professions = ['裁縫', '鍛造', '附魔', '工程學', '鍊金術', '烹飪', '製皮'];
 const cards = (items) => items.map(([title, subtitle, description, href]) => `<a class="directory-card" href="${href}"><span>${subtitle}</span><h3>${title}</h3><p>${description}</p><b>閱讀攻略</b></a>`).join('');
 const professionCards = cards(professions.map((name) => [name, '專業技能 1～300', '查看訓練師、升級路線與待核對事項。', `profession-${name}.html`]));
-const roleGrid = cards([...roleCards.map(([name, route, description]) => [name, route, description, `${name}升級攻略.html`]), ['深防護戰士', '任務與副本坦克', '逐級天賦、坦克手法與裝備建議。', '戰士深防護升級攻略.html'], ['戒律牧師', '副本治療', '逐級天賦、治療手法與裝備建議。', '牧師戒律副本治療升級攻略.html'], ['元素薩滿', '遠程法術升級', '逐級天賦、法力管理與圖騰建議。', '薩滿元素升級攻略.html']]);
+const roleGrid = cards([...roleCards.map(([name, route, description]) => [name, route, description, `${name}升級攻略.html`]), ['深防護戰士', '任務與副本坦克', '逐級天賦、坦克手法與裝備建議。', '戰士深防護升級攻略.html'], ['戒律牧師', '副本治療', '逐級天賦、治療手法與裝備建議。', '牧師戒律副本治療升級攻略.html'], ['元素薩滿', '遠程法術升級', '逐級天賦、法力管理與圖騰建議。', '薩滿元素升級攻略.html'], ['冰霜 AOE 法師', '野外刷怪升級', '逐級天賦、拉怪操作與候選練等地點。', '法師冰霜AOE刷怪升級攻略.html']]);
 function directoryPage(template, title, content) {
   return template.replace(/<title>[^<]*<\/title>/, `<title>${title}｜魔獸永恆攻略</title>`).replace(/<div class="layout">[\s\S]*<\/div><\/body>/, `<main class="directory" id="article">${content}</main><footer class="directory-footer">非官方玩家整理。請依攻略內的日期、來源與遊戲現況判斷。</footer></body>`);
 }
