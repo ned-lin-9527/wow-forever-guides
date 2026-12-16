@@ -1,8 +1,61 @@
 # WoW Forever 官方 Hotfix 重點
 
-> 查核日期：2026-12-15（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
+> 查核日期：2026-12-16（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
 
 [查看暴雪官方累積 Hotfix 公告（英文）](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040)｜[攻略核對紀錄](攻略核對紀錄.md)
+
+## 2026-12-15
+
+> **官方確認：**暴雪已將先前預告的職業調整列入本日 Hotfix。本站尚未於遊戲內測試，也未獨立確認各區的實際生效時間。[官方累積公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040)
+
+### 聖騎士：治療
+
+- Holy Shock 計入法術強度前的基礎治療提高 100%。Oath of Light 對 Holy Shock 的加成提高 74%，滿級加成 345 → 600；對 Flash of Light 的加成提高 100%，滿級 175 → 350，Oath of Light 本身不再消耗法力。
+- Infusion of Light 不再有使用次數，其完整 15 秒持續期間使 Holy Light 施法時間縮短 1 秒。Illumination 返還基礎法力消耗由 50% 提高至 70%；所有等級 Light’s Vigil 法力消耗降低 20%。
+
+### 牧師：治療
+
+- Soul Warding 對 Power Word: Shield 的法力折扣由 15% 提高至 60%；Penance 的基礎治療提高 100%。
+- Power Infusion 現在總是同時作用於施法牧師本人及其目標；Power Word: Shield 現在能受 Power Infusion 加成。
+
+### 薩滿：治療
+
+- Riptide 冷卻由 12 秒縮至 8 秒，每跳法術強度收益由 10% 提高至 20%，施放時新增首次持續治療；Riptide 對 Chain Heal 的加成由 25% 提高至 50%。
+- Purification 另使 Healing Wave 與 Chain Heal 施法時間縮短 0.1／0.2／0.3／0.4／0.5 秒；Tidal Focus 治療法術法力折扣由 1／2／3／4／5% 提高至 2／4／6／8／10%；所有等級 Mana Tide Totem 回復法力提高 25%。
+
+### 戰士：武器、狂怒、防護
+
+- 武器：Spearing Strike 改為產生 15 怒氣（原消耗 15），冷卻由 20 秒縮至 15 秒；對具有物理傷害吸收效果的目標也能造成其額外傷害。Mortal Strike 由 100% 武器傷害提高至 150%。
+- 狂怒：受到任何造成傷害的攻擊時，Enrage 有 30% 機率給予 2／4／6／8／10% 物理傷害加成；受到爆擊時有 100% 機率給予 5／10／15／20／25% 加成，持續 12 秒。爆擊觸發的較強效果剩餘時間少於 3 秒時，才會被較弱效果覆蓋。
+- 防護：Iron Will 由 5 點改為 3 點，恐懼與昏迷時間縮短 5／10／15%（原 3／6／9／12／15%）。受影響角色請核對遊戲內已投入點數與前置條件；本公告沒有說明是否退點。
+
+### 副本與團隊副本
+
+- Shaper’s Terrace：Snowtalon、Cinder、Bolt、Vitrix 被擊敗時會掉落 Tarnished Undermine Reals。
+- Barrow Deeps 與 Hyjal Summit 的非首領遭遇敵人生命各降低 15%；Deathvenom Crawler 的 Poison Charge 最短施放距離增為 8 碼。Hyjal Summit 修正翼區首領被擊敗後 Jereman 有時消失。
+
+### Barrow Deeps：首領
+
+- Chillhowl：Stalagmite Upheaval 的單體及範圍目標傷害各降低 10%。
+- Khalith the Dreadspinner：Ruinous Blight 初始傷害降低 10%、持續傷害降低 15%；修正玩家解除 Paralyzing Venom 後快速遠離時，Coiled Gallows 行為異常。
+- Elder Tangleclaw：Flame Nova 傷害降低 9%，修正戰鬥中可能意外重置。
+- Well of Sorrow：Power Overwhelming 持續傷害降低 10%。Del’lynar Songwood：修正戰鬥未按預期結束。
+
+### Hyjal Summit：首領
+
+- Bandalar：Thorns Aura 傷害降低 15%。Kathris the Haunted：Fragmented Soul 生命降低 20%。
+- Ancient of Decay：Mycosis 持續傷害降低 33%。Gharalis：Boiling Scream 持續傷害降低 20%。
+- Anara Chillwind：Lunar Mark 目標由 5 減至 4，傷害降低 10%；Lunar Bombardment 傷害降低 15%。
+- The Wild King：Wild Spirits 生命降低 25%，Dreamfall 持續傷害降低 15%。
+
+### 敵人、物品與套裝
+
+- Silverpine Forest 的 Beren’s Peril 敵人重生速度降低。
+- 修正 Rock Sentinel Slicer、Matron’s Call 及 Spirit of Eskhandar **四件效果**無法觸發的問題。這項官方修正不代表先前第三方報導的所有團隊套裝數值均已獲逐項確認。
+
+### 任務獎勵
+
+- Hyjal Summit「The Wild King Must Die」完成後現有任務獎勵；先前已完成者可向 Booty Bay 的失物招領商人 Rix Xizzix 領取。
 
 ## 2026-12-14
 
@@ -121,7 +174,7 @@
 
 ### 已知問題：任務獎勵
 
-- 暴雪表示「The Wild King Must Die」目前不提供獎勵，預計下週修正；修正前完成任務的玩家，官方將於後續 Hotfix 補發獎勵。具體修正與補發時間尚未公布。
+- 當時暴雪表示「The Wild King Must Die」沒有獎勵。**後續：12 月 15 日官方已修正，已完成任務者可向 Booty Bay 的 Rix Xizzix 領取。**
 
 ## 2026-12-09
 
