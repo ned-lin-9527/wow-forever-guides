@@ -58,7 +58,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
   if (classPages[name]) {
     const tablePattern = /<div class="table-wrap"><table>\s*<thead>\s*<tr>\s*<th[^>]*>等級<\/th>[\s\S]*?<\/table><\/div>/;
     let found = false;
-    body = body.replace(tablePattern, (table) => {
+    body = body.replace(name === '德魯伊升級攻略.md' ? new RegExp(tablePattern.source, 'g') : tablePattern, (table) => {
       found = true;
       return `${classTree(classPages[name], table)}<section class="talent-visual" aria-label="逐級天賦圖解"><h3>逐級天賦圖解</h3><p>依序點選；圖中數字是步驟，不是遊戲內圖示或天賦樹位置。<a href="https://www.x1x.tw/wow/talents/${classPages[name]}/">查看完整天賦樹模擬器</a>（需依下列路線自行配點）。</p>${visualSteps(table, 'class')}</section>${table}`;
     });
@@ -154,7 +154,7 @@ const roleCards = [
   ['獵人', '野獸控制 31／20／0', '遠程作戰與寵物管理'], ['盜賊', '戰鬥 16／35／0', '近戰、潛行與控制'],
   ['牧師', '暗影升級', '野外傷害與法力管理'], ['薩滿', '增強 4／36／11', '近戰、圖騰與治療'],
   ['法師', '冰霜 12／0／39', '遠程控制與風箏'], ['術士', '痛苦 40／11／0', '持續傷害、汲取與惡魔'],
-  ['德魯伊', '野性 9／31／11', '變形近戰與角色切換'],
+  ['德魯伊', '野性與平衡／恢復', '近戰、遠程與副本治療'],
 ];
 const professions = ['裁縫', '鍛造', '附魔', '工程學', '鍊金術', '烹飪', '製皮'];
 const cards = (items) => items.map(([title, subtitle, description, href]) => `<a class="directory-card" href="${href}"><span>${subtitle}</span><h3>${title}</h3><p>${description}</p><b>閱讀攻略</b></a>`).join('');
