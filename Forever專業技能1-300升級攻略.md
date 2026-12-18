@@ -1,5 +1,7 @@
 # 魔獸世界：永恆（Forever）專業技能 1～300 升級攻略
 
+> **12 月 16～17 日官方 Hotfix：**12 月 17 日草藥採集點平均產量提高 100%，稀少及區域／任務特殊資源不適用；指定高等草藥採集點有 1～3% 機率額外取得 1 朵 Black Lotus。烹飪、附魔與裁縫配方變更詳見 [12 月 17 日分頁](hotfix-2026-12-17.html)。 [官方累積公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040)｜[公告轉載](https://www.bluetracker.gg/wow/topic/us-en/24315281-wow-forever-hotfixes-december-17-2026/)
+
 > **2026-12-15 官方公告複核：**12 月 11 日多項鍊金配方材料降低，30 分鐘屬性藥劑改為 1 小時；分解製作的團本物品不再獲得 Malleable Essence of Nature。逐項配方請見 [12 月 11 日 Hotfix](hotfix-2026-12-11.html)。 [暴雪累積公告](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040)
 
 > **2026-12-08～09 官方 Hotfix：**工匠委託已由每日改為一次性，聲望、金錢、等級與新任務有所調整；多種聲望配方成本降低，但官方未列全部新材料。Mooncloth Boots 學習與工程、製皮商人配方亦已修正；兩項 Deflection 附魔現正確提供 +5 防禦。詳見 [12 月 8 日](hotfix-2026-12-08.html)與 [12 月 9 日](hotfix-2026-12-09.html) Hotfix。 [官方來源](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040)

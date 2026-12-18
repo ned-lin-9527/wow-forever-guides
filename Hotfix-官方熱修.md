@@ -1,8 +1,87 @@
 # WoW Forever 官方 Hotfix 重點
 
-> 查核日期：2026-12-16（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
+> 查核日期：2026-12-18（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
 
 [查看暴雪官方累積 Hotfix 公告（英文）](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040)｜[攻略核對紀錄](攻略核對紀錄.md)
+
+## 2026-12-17
+
+> 暴雪 12 月 17 日累積 Hotfix；官方原文暫時無法直接讀取，本次比對[暴雪公告轉載](https://www.bluetracker.gg/wow/topic/us-en/24315281-wow-forever-hotfixes-december-17-2026/)。以下按公告日期整理；未獨立實測各區狀態。
+
+### 露營與職業
+
+- 修正 Leader of the Pack、Moonkin Aura 與 Camp Chair 露營增益疊加。
+- 法師：Arcane Wrath 現正確受侏儒種族技能 Eureka! 與 Arcane Subtlety 影響；Counterspell 也正確受 Arcane Subtlety 影響。
+- 術士：修正 Rain of Fire 引導錯誤受加速影響。
+
+### 團隊副本
+
+- Barrow Deeps：副本內死亡的玩家可在冬泉谷入口附近，以靈魂形態與 Fallen Warden 對話，將靈魂傳送至海加爾山入口。
+- 修正擊敗 Del’lynar Songwood 與 Sonya Darkhallow 未獲 Conquerer of the Deeps 進度；受影響玩家應補登先前完成紀錄，但預期的 Legacy 點數要在下次成功完成 Barrow Deeps 時取得。
+- Hyjal Summit：治療 Ala’ro 現會開始 Elder Minderel 戰鬥；離開 Emerald Antechamber 時 Council of Thorns 會重置，離開 Anara Chillwind 戰鬥區時她會重置。
+- **後續更正：**Nythus 的 Crushing Brambles 傷害調整因效果不符預期已完全撤回。暴雪另更正 12 月 16 日公告：The Wild King 生命降低 **40%**，原公告的 60% 是筆誤。
+
+### 冬幕節、物品與坐騎
+
+- Red Winter Hat、Green Winter Hat 由布甲改為塑形外觀，所有職業可使用；Winter Revelers 被擊殺後不再錯誤變成人類，死亡的 Winter Revelers 不再回應槲寄生之吻。
+- 修正 Darkmoon Card: Heroism 的城市與要塞額外觸發機率一直生效。Venomhide Ravasaur 不再要求 Raptor Riding，召喚時間改為 3 秒。
+
+### 專業技能與消耗品
+
+- 每個草藥採集點平均草藥數量提高 100%；稀少資源、區域或任務專屬特殊資源不適用。
+- Gromsblood、Golden Sansam、Dreamfoil、Mountain Silversage、Plaguebloom、Icecap、Black Lotus、Demonsage、Marefoil 採集點有 1～3% 機率額外取得 1 朵 Black Lotus。
+- 會掉落食物、法力藥水和治療藥水的敵人，法力藥水掉落機率加倍，食物掉落略減。
+- 烹飪：Soaring Pamplona、Bat Hachee、Savory Turtle Stew、Flank au Poivre、Bear Bruscitti、Swiftstrike Steak、Prehistoric Pulled Raptor、Clam Linguine 配方改售 5 銀，且不再拾取綁定。
+- 附魔：Formula: Enchant Bracer - Agility 不再拾取綁定。裁縫：兌換 Seal of Armorsmithing 購買 Pattern: Pants of Conviction，現正確要求完成「Friendly Advice」，不再錯誤要求之後才解鎖的手套專精。
+
+### 任務
+
+- Archmage Xylem 不再提供「Craftmsan’s Writ: Potion of Demonslaying」起始任務，該任務應由委託物品提供。
+
+## 2026-12-16
+
+> 數值是 12 月 16 日相對當時版本的變動，不應與其他日期的百分比直接相加。**12 月 17 日暴雪更正 The Wild King 生命降幅為 40%，並撤回 Nythus Crushing Brambles 傷害調整。**[暴雪公告轉載](https://www.bluetracker.gg/wow/topic/us-en/24315281-wow-forever-hotfixes-december-17-2026/)
+
+### 職業：戰士
+
+- 修正狂怒戰士 Enrage 在受到爆擊時未提供正確傷害加成。
+
+### Barrow Deeps：一般敵人
+
+- 非首領遭遇敵人生命降低 15%、近戰傷害降低 10%；Crystal Revenants 免疫群控，法術衝擊視覺縮小。Blackmaw Totemics 的 Fire Nova 傷害降低 45%；被控制的 Legashi Satyrs 傷害降低；Hungering Felhounds 不再可被奴役或恐懼。
+
+### Barrow Deeps：首領
+
+- Chillhowl：生命降低 14%、近戰傷害降低 10%，Stalagmite Upheaval 的單體與範圍傷害各降低 10%，Blizzard 傷害降低 20%。
+- Khalith：首領及 Broodweaver Arrax 生命各降低 10%，Khalith 移動速度降低，Arrax 近戰傷害降低 30%；Ruinous Blight 初始／持續傷害降低 15%／25%，Dreadful Pierce 降低 30%。
+- Amethrax：生命與近戰傷害各降低 20%；Jagged Wounds 持續 15 秒（原 20）；Unstable Amethyst 持續傷害降低 25%、Crystal Breaker 降低 20%、Geode Pulse 降低 25%。
+- Elder Tangleclaw：圖騰與 Crushing Waters 生命各降低 20%，首領生命降低 10%、近戰降低 20%；Chain Lightning 降低 20%、Crushing Waters 降低 25%、Raging Rumblers 近戰降低 20%。
+- Well of Sorrow：狂暴時間增加 60 秒；Corrupted Tears 生命降低 10%，Merciless Flood 與 Power Overwhelming 傷害各降低 25%。
+- Ravus 與 Darlissa：雙方生命及近戰傷害各降低 40%；Ravish 降低 35%、Passion Nova 降低 20%、Out With a Bang 降低 30%；受魅惑玩家的生命增益降低 25%。
+- Del’lynar Songwood：生命與近戰降低 20%；Runic Tempest 傷害及 Arcane Orb 衝擊傷害各降低 33%，前者傷害跳動延後 1.5 秒，選擇傳送牆後的 Inexorable Advance 開始時間延後。
+- Sonya Darkhallow：生命降低 20%、近戰降低 15%；Avatar of Vengeance 生命降低 20%、近戰降低 25%。Fan of Knives 施放間隔增加 5 秒、初始／持續傷害降低 20%／25%、範圍縮小；Deepening Shadows 傷害降低 50%。
+
+### Hyjal Summit：一般敵人與首領
+
+- 非首領遭遇敵人生命降低 15%、近戰傷害降低 10%。Bandalar 近戰降低 30%，Thorns Aura 降低 40%，Heaven’s Wrath 與 Wild Slash 各降低 25%，召喚 Treants 近戰降低 20%。
+- Time-Lost Battalion：Vaelorian、Basaltus、Astraea 生命各降低 40%、近戰各降低 20%；Prismatic Aegis 吸收降低 40%、傷害降低 15%；Chaotic Attack 與 Phasic Rend 各降低 25%，前者濺射半徑降低 20%；Fel Kindling 目標 6 → 5，Boulder Toss 降低 60%，Druid of the Claw 近戰／生命降低 50%／20%。
+- Old Gloomlurker：近戰降低 30%、Gruesome Wail 降低 25%、Mournful Blow 降低 40%、Mist-Forgotten Horrors 生命降低 30%，Writhing Agony 跳傷間隔 2 → 3 秒。
+- Kathris：生命降低 20%；Haunt、Shriek、Shrouding Bolt 的再次施放間隔增加 15、5、5 秒；Tortured Mind 傷害降低 30%、目標 7 → 5；Shrouding Bolt 持續 25 → 15 秒，Fragmented Soul 生命降低 80%。
+- Elder Minderel：卡住的遭遇生物會傳送至玩家；首領與 Ala’ro 生命各降低 20%，首領近戰降低 12%；Moonfire 持續／初始降低 35%／20%，Enfeeble 降低 35%；Wither 與 Bloom 目標各 5 → 4。Prismatic Afflictions、Cyclones 再施放間隔增加 15、20 秒；Huntress Glaives 每次跳躍傷害降低、跳躍 4 → 2；Huntress Sylandris 與 Aelandra 近戰及生命降低 20%，Blackthorne Sentinel 傷害降低 40%，Druid of the Claw 生命降低 40%。Lucent Beam 持續傷害降低 40%、初始傷害提高 15%、再施放間隔增加 15 秒。
+- Council of Thorns：首領生命降低 15%、Treant 生命降低 50%；Force of Nature、Hurricane 再施放間隔增加 10、15 秒。Hurricane 持續傷害降低 40%、改每 3 秒跳動、緩速效果降低 50%；Dire Cat Form 傷害降低 50%，Rake 改每 3 秒跳動，Maul 與 Starsurge 各降低 25%。Lady Starsong 的 Astral Influence、Starsurge、Arcane Wrath 不再能靠阻斷視線迴避；Mass Insect Swarm 傷害降低 20%、目標 10 → 5；Empowering Roar 加成 10% → 5%。
+- Ancient of Decay：生命降低 35%、近戰降低 30%、Mycosis 降低 40%；爆炸蘑菇生成頻率減半，Spore Explosion 降低 60%，並新增 3 秒傷害冷卻以避免多個蘑菇傷害重疊。
+- Sylvestris Dusksong 與 Stormwraith 生命各降低 30%；Ricochet、Shoot 各降低 40%，Storm Leap 降低 30%。Ruination 持續 10 → 15 秒、目標 8 → 5、每 30～35 秒重新施放。
+- Gharalis：近戰、Boiling Scream 初始與持續傷害各降低 30%；Reeking Miasma 間隔 1.5 → 2 秒，Vicious Bite 初始／持續降低 40%／50%，此遭遇中的 Kathris 傷害降低 25%。
+- Anara Chillwind：生命降低 10%、近戰降低 15%；Lunar Mark 現影響 3 目標，Lunar Fire 降低 13%、Lunar Venting 降低 25%、Lunar Bombardment 降低 25%、Starfall 降低 30%；Lunar／Umbral Expulsion 傷害各降低 20%、半徑由 20 碼減至 10 碼，Umbral Mark 降低 30%，Singularity 間隔 0.5 → 1 秒。官方本次寫 Lunar Mark 原為 6 目標，但 12 月 15 日公告已記載改為 4；舊值有衝突，現值以 3 為準。
+- Tracker Stillwind：生命降低 30%、近戰降低 15%，不再 Thrash 或施放 Biting Chill；Serrated Barb 再施放間隔增加 15 秒、首次施放延後 5 秒，初始／持續傷害降低 25%／30%、目標 6 → 5；Multi-Shot 傷害降低 30%。
+- Nythus：生命降低 20%、近戰降低 25%；Rootbound Agony 與 Emerald Lightning 各降低 40%，Crushing Brambles 生命降低 30%、不再可被昏迷。其傷害降低 10% 已於 12 月 17 日撤回。官方對 Crushing Embrace 寫「施法時間縮短」但數值由 20 → 25 秒，敘述矛盾，待官方澄清。
+- The Wild King：生命降低 **40%**（官方 12 月 17 日更正原公告 60% 筆誤），近戰降低 30%，Dreamfall 降低 60%，Dire Laceration 初始／持續降低 35%／40%，Silken Tombs 生命降低 30%，Malignancy 降低 20%，Wild Spirits 生命降低 25%，其 Detonate 傷害降低 50%。
+
+### Onyxia、物品與任務
+
+- Onyxia 生命降低 33%，Onyxian Lair Guards 與 Onyxian Whelps 生命各降低 30%。
+- Snowballs 不再觸發其他效果；Hyjal Berries 現可由 Hyjal Bears 和當地 Deadwood Furbolgs 掉落。
+- 西瘟疫之地「In Dreams」：Taelan 完成後立即消失，Tirion 約 1 分鐘後消失；若西瘟疫之地的 Tirion 不可用，可向東瘟疫之地的 Tirion 交任務，地圖標記現在會穩定出現在事件結束位置。官方表示故事與難度沒有變動。
 
 ## 2026-12-15
 
