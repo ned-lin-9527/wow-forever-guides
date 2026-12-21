@@ -1,8 +1,40 @@
 # WoW Forever 官方 Hotfix 重點
 
-> 查核日期：2026-12-18（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
+> 查核日期：2026-12-21（台灣時間）；本頁依暴雪公告所標示的日期由新到舊排列，整理與本網站攻略較相關的**部分重點**，不是完整更新清單。實際上線時間可能依地區與例行維護而不同，請以遊戲內現況及官方公告為準。
 
 [查看暴雪官方累積 Hotfix 公告（英文）](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040)｜[攻略核對紀錄](攻略核對紀錄.md)
+
+## 2026-12-18
+
+> 依[暴雪官方累積 Hotfix 公告](https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026)逐項整理；日期為官方公告日期，未獨立實測各地區上線狀態。
+
+### 露營
+
+- 露營增益不再因獲得類似增益而消失；其他同類增益生效時，露營增益的數值暫為零，當其他增益到期或取消後恢復。
+- 例如智慧祝福生效時，Mana Well 的每 5 秒法力回復暫為 0；即使智慧祝福的等級較低、效果較弱亦然，不要假設系統會選擇數值較高者。
+
+### 職業：戰士
+
+- 修正 Iron Will 未能提供恐懼和昏迷效果減免的問題；官方沒有列出此次修正後的額外數值。
+
+### 副本、團隊副本與地區
+
+- Blackmaw Hold：「The Reliquary of Tyr」所需任務物品，現在可由同隊多名玩家拾取。
+- Gadgetzan：修正玩家法術在該地異常運作的問題。
+- Maraudon：Shadowshard Fragments 現會掉落給隊伍所有成員。
+- Barrow Deeps，Sonya Darkhallow：Seat of the Raven 內不再應因錯誤持續處於戰鬥狀態；Cache of the Wardens 生成時不再應鎖住，參與該場遭遇戰的玩家均應可拾取。
+
+### 節慶
+
+- Powderfuse Port 的地精修好了 Winter Wonderform，玩家再次能變身為冬季小幫手。
+
+### 物品與套裝效果
+
+- 修正部分針對特定生物類型的套裝攻擊強度加成，未正確影響遠程攻擊強度的問題。官方未列出受影響套裝或具體數值；不要推斷所有套裝或所有攻擊強度均有變動。
+
+### 坐騎：聖騎士與術士
+
+- 已完成 40 級職業任務但缺少學徒騎術的聖騎士與術士，可向下列 NPC 免費補學：遺忘者聖騎士找 Bandarion Keep 的 Danitha Morr；聯盟聖騎士找暴風城大教堂的 Lord Grayson Shadowbreaker；部落術士找奧格瑪 Cleft of Shadow 的 Zevrost；聯盟術士找暴風城 Slaughtered Lamb 的 Ursula Deline。
 
 ## 2026-12-17
 
