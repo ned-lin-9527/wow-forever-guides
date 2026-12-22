@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { marked } = require('marked');
-const { classTree, legacyTree } = require('./talent-trees.cjs');
+const { classTree, legacyTree, classTalentIcon } = require('./talent-trees.cjs');
 
 const root = __dirname;
 const outputDir = path.join(root, 'html');
@@ -42,7 +42,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
     const steps = rows.map((cells) => {
       if (mode === 'class') {
         const match = cells[1]?.match(/^(.+?)\s*×(\d+)$/);
-        return { level: cells[0], name: match ? match[1] : cells[1], points: match ? match[2] : cells[2] };
+        return { level: cells[0], name: match ? match[1] : cells[1], points: match ? match[2] : cells[2], note: match ? cells[2] : cells[3] };
       }
       if (mode === 'legacy-range') {
         const match = cells[1]?.match(/^(.+?)\s+(\d+)$/);
@@ -53,14 +53,22 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
     if (!steps.length || steps.some((step) => !step.name || !/^\d+$/.test(step.points))) throw new Error(`無法解析配點表：${name}`);
     const total = steps.reduce((sum, step) => sum + Number(step.points), 0);
     if (total !== (mode === 'class' ? 51 : 16)) throw new Error(`配點總數不符：${name} ${total}`);
-    return `<ol class="talent-steps">${steps.map((step, i) => `<li><span class="talent-step-icon" aria-hidden="true">${i + 1}</span><span class="talent-step-copy"><span class="talent-step-level">${step.level}${mode === 'class' ? ' 級' : ''}</span><strong>${step.name}</strong><span class="talent-step-points">投入 ${step.points} 點</span></span></li>`).join('')}</ol>`;
+    if (mode === 'class') {
+      return `<ol class="class-talent-steps">${steps.map((step) => {
+        const match = step.name.match(/（([^）]+)）/);
+        if (!match) throw new Error(`無法對照技能圖示：${name} ${step.name}`);
+        const icon = classTalentIcon(classPages[name], match[1]);
+        return `<li><span class="class-step-level">${step.level} 級</span><span class="class-step-icon" aria-hidden="true" style="background-image:url('${icon}')"></span><strong>${step.name}</strong><span class="class-step-points">投入 ${step.points} 點</span>${step.note ? `<span class="class-step-note">${step.note}</span>` : ''}</li>`;
+      }).join('')}</ol>`;
+    }
+    return `<ol class="talent-steps">${steps.map((step, i) => `<li><span class="talent-step-icon" aria-hidden="true">${i + 1}</span><span class="talent-step-copy"><span class="talent-step-level">${step.level}</span><strong>${step.name}</strong><span class="talent-step-points">投入 ${step.points} 點</span></span></li>`).join('')}</ol>`;
   };
   if (classPages[name]) {
     const tablePattern = /<div class="table-wrap"><table>\s*<thead>\s*<tr>\s*<th[^>]*>等級<\/th>[\s\S]*?<\/table><\/div>/;
     let found = false;
     body = body.replace(name === '德魯伊升級攻略.md' ? new RegExp(tablePattern.source, 'g') : tablePattern, (table) => {
       found = true;
-      return `${classTree(classPages[name], table)}<section class="talent-visual" aria-label="逐級天賦圖解"><h3>逐級天賦圖解</h3><p>依序點選；圖中數字是步驟，不是遊戲內圖示或天賦樹位置。<a href="https://www.x1x.tw/wow/talents/${classPages[name]}/">查看完整天賦樹模擬器</a>（需依下列路線自行配點）。</p>${visualSteps(table, 'class')}</section>${table}`;
+      return `<section class="talent-visual class-talent-guide" aria-label="逐級天賦圖解"><h3>逐級天賦圖解</h3><p>由上往下依等級投入；每列點數為該階段新增點數。圖示由 Wowhead CDN 載入，檔名參考 <a href="https://github.com/wowdev/wow-listfile">wowdev listfile</a>，無法載入時仍可依名稱配點。</p>${visualSteps(table, 'class')}<details class="talent-reference"><summary>查看 60 級完整天賦樹</summary>${classTree(classPages[name], table)}</details><details class="talent-reference"><summary>查看原始逐級配點表</summary>${table}</details></section>`;
     });
     if (!found) throw new Error(`找不到逐級天賦表：${name}`);
   }

@@ -150,6 +150,31 @@ h3[id] { scroll-margin-top: 1.5rem; }
 .talent-step-copy strong { color: var(--text); overflow-wrap: anywhere; font-size: .91rem; }
 .talent-step-level, .talent-step-points { color: var(--muted); font-size: .78rem; }
 
+/* 職業逐級配點：一列一個步驟，由上往下閱讀。 */
+.class-talent-guide { border-left-color: #c6a85d; }
+.class-talent-steps { list-style: none; margin: 0; padding: 0; }
+.class-talent-steps li { display: grid; grid-template-columns: 6.5rem 42px minmax(0, 1fr) auto; align-items: center; gap: .8rem; padding: .7rem .65rem; border-top: 1px solid var(--line); }
+.class-talent-steps li:last-child { border-bottom: 1px solid var(--line); }
+.class-step-level { color: #e5d3a2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.class-step-icon { width: 42px; height: 42px; background-color: #263943; background-size: cover; background-position: center; border: 2px solid #c6a85d; }
+.class-talent-steps strong { color: var(--text); overflow-wrap: anywhere; }
+.class-step-points { color: var(--muted); white-space: nowrap; font-size: .9rem; }
+.class-step-note { grid-column: 3 / -1; color: var(--muted); font-size: .88rem; }
+.talent-reference { margin-top: .9rem; border: 1px solid var(--line); }
+.talent-reference > summary { cursor: pointer; padding: .8rem 1rem; color: var(--text); font-weight: 700; }
+.talent-reference > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.talent-reference .talent-trees { margin: 0; }
+.talent-reference .tree-icon { background-size: cover; background-position: center; }
+.talent-reference .table-wrap { margin: 0; }
+@media (max-width: 560px) {
+  .class-talent-steps li { grid-template-columns: 42px minmax(0, 1fr) auto; gap: .25rem .65rem; }
+  .class-step-level { grid-column: 2 / -1; font-size: .85rem; }
+  .class-step-icon { grid-column: 1; grid-row: 1 / 3; }
+  .class-talent-steps strong { grid-column: 2; }
+  .class-step-points { grid-column: 3; }
+  .class-step-note { grid-column: 2 / -1; }
+}
+
 /* 依版本化資料顯示實際天賦節點；窄螢幕可水平捲動。 */
 .talent-trees { margin: 1.8rem 0; padding: 1rem; background: #101d25; border: 1px solid var(--line); }
 .talent-trees h3 { margin: 0 0 .5rem; }
