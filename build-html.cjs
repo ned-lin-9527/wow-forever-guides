@@ -118,7 +118,7 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
       const legacyIndex = legacyAnchors.indexOf(date);
       return `<li${legacyIndex >= 0 ? ` id="section-${legacyIndex + 1}"` : ''}><a href="hotfix-${date}.html"><time datetime="${date}">${date}</time><span>${i === 0 ? '最新公告' : '查看當日公告'}</span></a></li>`;
     }).join('');
-    const index = `<h1>官方 Hotfix 日期索引</h1><p>依公告日期由新到舊排列。選擇日期後可查看本站已整理的重點，並連至該日官方完整公告。</p><blockquote><p>查核日期：2026-12-21（台灣時間）。實際生效時間可能依地區與例行維護而不同。11 月 12 日依官方論壇發文日期標示。</p></blockquote><p class="notice-link"><a href="職業調整預告-20261207.html">12 月 4 日與 7 日職業調整：官方已確認上線</a></p><p class="notice-link"><a href="套裝效果變動-20261204.html">12 月 4 日團隊套裝變動：第三方報導，待驗證</a></p><ol class="hotfix-list">${list}</ol><p><a href="${official}">查看暴雪官方累積公告</a></p>`;
+    const index = `<h1>官方 Hotfix 日期索引</h1><p>依公告日期由新到舊排列。選擇日期後可查看本站已整理的重點，並連至該日官方完整公告。</p><blockquote><p>查核日期：2026-12-22（台灣時間）。實際生效時間可能依地區與例行維護而不同。11 月 12 日依官方論壇發文日期標示。</p></blockquote><p class="notice-link"><a href="法師升級攻略.html">12 月 22 日法師調整預告：預定週維護實施，尚未確認生效</a></p><p class="notice-link"><a href="職業調整預告-20261207.html">12 月 4 日與 7 日職業調整：官方已確認上線</a></p><p class="notice-link"><a href="套裝效果變動-20261204.html">12 月 4 日團隊套裝變動：第三方報導，待驗證</a></p><ol class="hotfix-list">${list}</ol><p><a href="${official}">查看暴雪官方累積公告</a></p>`;
     const indexPage = document.replace(`<aside class="sidebar">${contents}</aside>`, '<aside class="sidebar"></aside>').replace(`<article>${body}</article>`, `<article>${index}</article>`).replace(`<title>${safeTitle}</title>`, '<title>官方 Hotfix 日期索引｜魔獸永恆攻略</title>');
     fs.writeFileSync(path.join(outputDir, 'Hotfix-官方熱修.html'), indexPage);
   }
