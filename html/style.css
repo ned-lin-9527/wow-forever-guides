@@ -139,6 +139,14 @@ h3[id] { scroll-margin-top: 1.5rem; }
 .hotfix-list span { color: var(--link); font-size: .88rem; }
 .hotfix-pagination { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
 
+
+/* 攻略更新收合，保留原公告及來源連結。 */
+.update-history { margin: 1.2rem 0; border: 1px solid var(--line); background: var(--surface); }
+.update-history > summary { padding: .85rem 1rem; cursor: pointer; color: var(--text); font-weight: 700; }
+.update-history[open] > summary { border-bottom: 1px solid var(--line); }
+.update-history-content { padding: .1rem 1rem; }
+.update-history-content blockquote { margin: .8rem 0; }
+
 /* 依攻略表格呈現的配點順序；非遊戲內樹狀位置。 */
 .talent-visual { margin: 1.5rem 0; padding: 1.2rem; background: var(--raised); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
 .talent-visual h3 { margin: 0 0 .4rem; }

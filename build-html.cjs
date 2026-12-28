@@ -35,6 +35,31 @@ for (const name of fs.readdirSync(root).filter((item) => item.endsWith('.md') &&
     '薩滿升級攻略.md': 'shaman', '薩滿元素升級攻略.md': 'shaman', '法師升級攻略.md': 'mage', '法師冰霜AOE刷怪升級攻略.md': 'mage',
     '術士升級攻略.md': 'warlock', '德魯伊升級攻略.md': 'druid',
   };
+  // Fold update announcements while retaining source, scope and playstyle notes.
+  if (classPages[name] || name === '全職業1-60升級攻略彙整.md') {
+    const isUpdate = (block) => {
+      const label = block.match(/^<blockquote>\s*<p>\s*<strong>([^<]+)<\/strong>/)?.[1] || '';
+      return (block.match(/<p>/g) || []).length === 1 &&
+        /Hotfix|官方.*(?:調整|公告|熱修|更新)|公告複核|第三方資料觀察|^\d{4}-\d{2}-\d{2}\s*(?:複核|更新)/i.test(label);
+    };
+    const firstSection = body.indexOf('<h2>');
+    if (firstSection !== -1) {
+      let intro = body.slice(0, firstSection);
+      const notes = [...intro.matchAll(/<blockquote>[\s\S]*?<\/blockquote>/g)].map(x => x[0]).filter(isUpdate);
+      if (notes.length) {
+        let inserted = false;
+        intro = intro.replace(/<blockquote>[\s\S]*?<\/blockquote>/g, block => {
+          if (!isUpdate(block)) return block;
+          if (inserted) return '';
+          inserted = true;
+          return `<details class="update-history"><summary>更新歷程（${notes.length} 筆）</summary><div class="update-history-content">${notes.join('')}</div></details>`;
+        });
+      }
+      const rest = body.slice(firstSection).replace(/<blockquote>[\s\S]*?<\/blockquote>/g, block =>
+        isUpdate(block) ? `<details class="update-history"><summary>查看相關更新</summary><div class="update-history-content">${block}</div></details>` : block);
+      body = intro + rest;
+    }
+  }
   const plain = (html) => html.replace(/<[^>]*>/g, '').trim();
   const visualSteps = (table, mode) => {
     const rows = [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) =>
