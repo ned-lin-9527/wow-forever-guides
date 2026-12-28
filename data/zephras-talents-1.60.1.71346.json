@@ -10,7 +10,7 @@
     "covers": "Zephras's selection and arrangement of this data and the values it worked out from the game files (grid positions, ranks, rank texts with their numbers, points by level).",
     "notCovered": "Talent, spell, and class names, their texts, and their icons are World of Warcraft content, (c) Blizzard Entertainment; they are not Zephras's to license."
   },
-  "modified": "Selected tree layout, icon identifiers and rank limits for static guide illustrations; omitted skill descriptions and unrelated data.",
+  "modified": "Selected tree layout, icon identifiers and rank limits for static guide illustrations; omitted skill descriptions and unrelated data. Warrior Iron Will maxRank changed from 5 to 3 per Blizzard December 15, 2026 hotfix; remaining data is based on 1.60.1.71346.",
   "classes": [
     {
       "token": "warrior",
@@ -115,7 +115,7 @@
           "column": 3,
           "row": 1,
           "pointsInTreeRequired": 0,
-          "maxRank": 5,
+          "maxRank": 3,
           "spellId": 12962,
           "name": "Iron Will",
           "icon": 135995

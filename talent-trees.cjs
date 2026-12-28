@@ -36,7 +36,7 @@ function classTree(token,table){
  }
  if(total!==51)throw Error(`class points ${token}: ${total}`);
  const panels=c.trees.map(t=>tree(`${classNames[t.name]||t.name} ${t.name}`,c.talents.filter(n=>n.tree===t.index),c.arrows,ranks,labels)).join('');
- return `<section class="talent-trees"><h3>60 級天賦樹</h3><p>亮框為攻略配置；數字為已投入／上限。箭頭表示來源資料的前置連結；可左右滑動查看三系，逐級點法請看上方順序。未啟用傳承「天分」。</p><div class="trees-scroll"><div class="trees-row">${panels}</div></div>${credit(true)}<p><a href="https://www.wowhead.com/forever/tw/talent-calc/${token}">前往 Wowhead 天賦模擬器</a>（需自行輸入配點）</p></section>`;
+ return `<section class="talent-trees"><h3>60 級天賦樹</h3><p>亮框為攻略配置；數字為已投入／上限。箭頭表示來源資料的前置連結；可左右滑動查看三系，逐級點法請看上方順序。未啟用傳承「天分」。</p><div class="trees-scroll"><div class="trees-row">${panels}</div></div>${credit(true)}${token === 'warrior' ? '<p class="tree-credit">戰士 Iron Will 上限依<a href="https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040">官方 12 月 15 日 Hotfix</a>單獨調整為 3 點；其餘樹狀資料仍以基礎版本為準。</p>' : ''}<p><a href="https://www.wowhead.com/forever/tw/talent-calc/${token}">前往 Wowhead 天賦模擬器</a>（需自行輸入配點）</p></section>`;
 }
 function legacyTree(table,mode){
  const all=data.legacy.trees.flatMap(t=>t.perks);const ranks={},labels={};let total=0;
