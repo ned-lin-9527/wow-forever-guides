@@ -1,5 +1,7 @@
 # 魔獸永恆｜法師冰霜 AOE 刷怪 1～60 升級攻略
 
+> **2026-12-28 逐級來源複核：**冰霜 AOE方案的 10～60 級配點與所選來源逐點一致；這是來源比對，並非遊戲內實測或最佳配點保證。詳見[攻略核對紀錄](攻略核對紀錄.md)。
+
 > **官方法師調整預告，尚未確認生效（2026-12-22 查核）：**暴雪預計隨各地區週維護上線以下基礎傷害調整：Pyroblast 直接命中 +11%、Fire Blast +9%、Fireball 直接命中 +13%、Scorch +12%、Arcane Missiles +13%、Arcane Blast +14%、Arcane Wrath +19%；Pyroblast 與 Fireball 不包含週期傷害。官方未宣布本次調整冰霜技能；基本傷害的百分比不能直接等同最終傷害或整體輸出增幅。維護與各區實際生效狀態尚未獨立確認，本冰霜配點暫維持原方案。 [官方預告](https://us.forums.blizzard.com/en/wow/t/mage-tuning-incoming-december-22/2457893)｜[公告轉載與修訂紀錄](https://drustvar.com/forever/blue-tracker/post/1881/mage-tuning-incoming-december-22)
 
 > 適用《魔獸世界：永恆》（WoW Forever）單人野外 PvE；查核日期 2026-12-16。天賦採 [Sheep Happens：Frost AoE](https://sheephappens.app/en/builds/leveling/frost-aoe/) 的獨立路線，來源頁未見明確更新日期。這是作者建議，不代表官方推薦或已在遊戲中實測。
